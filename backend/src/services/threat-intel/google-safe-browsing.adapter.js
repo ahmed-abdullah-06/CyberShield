@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks';
-import { normalizeThreatOutcome } from './normalize.js';
+import { normalizeGoogleSafeBrowsingPayload, normalizeThreatOutcome } from './normalize.js';
 
 const PROVIDER = 'google_safe_browsing';
 
@@ -26,31 +26,38 @@ export function createGoogleSafeBrowsingAdapter({
   if (typeof fetchImpl !== 'function') {
     throw new Error('A fetch implementation is required for Google Safe Browsing');
   }
+  const trimmedApiKey = typeof apiKey === 'string' ? apiKey.trim() : '';
 
   return {
     async check(lookupUrl) {
       const startedAt = performance.now();
       const endpoint = new URL(`${baseUrl.replace(/\/$/, '')}/urls:search`);
-      endpoint.searchParams.set('urls', lookupUrl);
+      endpoint.searchParams.append('urls', lookupUrl);
 
       try {
         const response = await fetchImpl(endpoint, {
           method: 'GET',
           headers: {
-            'x-goog-api-key': apiKey,
+            'x-goog-api-key': trimmedApiKey,
             accept: 'application/json'
           },
           signal: AbortSignal.timeout(timeoutMs)
         });
 
-        if (response.status === 429) {
-          return result('error', 'Google Safe Browsing quota limit reached; try again later.', elapsedMs(startedAt));
-        }
-        if (response.status >= 500) {
-          return result('error', 'Google Safe Browsing is temporarily unavailable.', elapsedMs(startedAt));
-        }
-        if (!response.ok) {
-          return result('error', 'Google Safe Browsing could not complete the reputation check.', elapsedMs(startedAt));
+        if (response.status !== 200) {
+          if (response.status === 429) {
+            return result('error', `Google Safe Browsing quota limit reached (HTTP ${response.status}); try again later.`, elapsedMs(startedAt));
+          }
+          if (response.status >= 500) {
+            return result('error', `Google Safe Browsing is temporarily unavailable (HTTP ${response.status}).`, elapsedMs(startedAt));
+          }
+          if (response.status === 400) {
+            return result('error', 'Google Safe Browsing rejected the request (HTTP 400).', elapsedMs(startedAt));
+          }
+          if (response.status === 403) {
+            return result('error', 'Google Safe Browsing denied the request (HTTP 403).', elapsedMs(startedAt));
+          }
+          return result('error', `Google Safe Browsing returned HTTP ${response.status}.`, elapsedMs(startedAt));
         }
 
         let payload;
@@ -60,13 +67,8 @@ export function createGoogleSafeBrowsingAdapter({
           return result('error', 'Google Safe Browsing returned an unreadable response.', elapsedMs(startedAt));
         }
 
-        if (!payload || !Array.isArray(payload.threats)) {
-          return result('error', 'Google Safe Browsing returned an invalid response.', elapsedMs(startedAt));
-        }
-        if (payload.threats.length > 0) {
-          return result('malicious', 'Google Safe Browsing reports a known threat match.', elapsedMs(startedAt));
-        }
-        return result('no_match', 'Google Safe Browsing found no known threat match.', elapsedMs(startedAt));
+        const normalized = normalizeGoogleSafeBrowsingPayload(payload);
+        return result(normalized.status, normalized.summary, elapsedMs(startedAt));
       } catch (error) {
         const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
         return result(

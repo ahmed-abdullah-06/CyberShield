@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseUrlString } from '../src/services/url-parser.js';
 import { buildPrivacySafeLookupUrl } from '../src/services/threat-intel/privacy.js';
-import { normalizeThreatOutcome } from '../src/services/threat-intel/normalize.js';
+import {
+  normalizeGoogleSafeBrowsingPayload,
+  normalizeThreatOutcome
+} from '../src/services/threat-intel/normalize.js';
 import { createGoogleSafeBrowsingAdapter } from '../src/services/threat-intel/google-safe-browsing.adapter.js';
 import { createThreatIntelAdapter } from '../src/services/threat-intel/index.js';
 
@@ -40,22 +43,47 @@ test('normalization allows only malicious, no_match, unknown, and error', () => 
   assert.equal(normalizeThreatOutcome({ status: 'safe' }).status, 'unknown');
 });
 
-test('Google adapter maps empty and non-empty threat lists and keeps the key in a header', async () => {
+test('Google payload normalization accepts empty objects and extracts non-empty threat types', () => {
+  assert.deepEqual(normalizeGoogleSafeBrowsingPayload({}), {
+    status: 'no_match',
+    summary: 'No threats matched in Google Safe Browsing.'
+  });
+  assert.deepEqual(normalizeGoogleSafeBrowsingPayload({ threats: [] }), {
+    status: 'no_match',
+    summary: 'No threats matched in Google Safe Browsing.'
+  });
+  assert.deepEqual(normalizeGoogleSafeBrowsingPayload({
+    threats: [{ threatTypes: ['SOCIAL_ENGINEERING'] }]
+  }), {
+    status: 'malicious',
+    summary: 'Google Safe Browsing reports a known threat match (SOCIAL_ENGINEERING).'
+  });
+});
+
+test('Google adapter maps empty and non-empty threat lists and keeps the trimmed key in a header', async () => {
   const calls = [];
   const responses = [
+    response(200, {}),
     response(200, { threats: [] }),
-    response(200, { threats: [{ url: LOOKUP_URL, threatTypes: ['MALWARE'] }] })
+    response(200, { threats: [{ url: LOOKUP_URL, threatTypes: ['SOCIAL_ENGINEERING'] }] })
   ];
   const adapter = createGoogleSafeBrowsingAdapter({
     ...CONFIG,
+    apiKey: `  ${CONFIG.apiKey}  `,
     fetchImpl: async (url, options) => {
       calls.push({ url: new URL(url), options });
       return responses.shift();
     }
   });
 
-  assert.equal((await adapter.check(LOOKUP_URL)).status, 'no_match');
-  assert.equal((await adapter.check(LOOKUP_URL)).status, 'malicious');
+  const emptyObject = await adapter.check(LOOKUP_URL);
+  const emptyArray = await adapter.check(LOOKUP_URL);
+  const threatMatch = await adapter.check(LOOKUP_URL);
+  assert.equal(emptyObject.status, 'no_match');
+  assert.equal(emptyObject.summary, 'No threats matched in Google Safe Browsing.');
+  assert.equal(emptyArray.status, 'no_match');
+  assert.equal(threatMatch.status, 'malicious');
+  assert.match(threatMatch.summary, /SOCIAL_ENGINEERING/);
   assert.equal(calls[0].url.pathname, '/v5/urls:search');
   assert.equal(calls[0].url.searchParams.get('urls'), LOOKUP_URL);
   assert.equal(calls[0].options.method, 'GET');
@@ -64,20 +92,29 @@ test('Google adapter maps empty and non-empty threat lists and keeps the key in 
   assert.ok(calls[0].options.signal instanceof AbortSignal);
 });
 
-test('Google adapter maps quota, server, malformed JSON, and invalid payload responses to error', async () => {
+test('Google adapter includes safe HTTP statuses for non-200 and malformed responses', async () => {
   const responses = [
+    response(400, { error: { message: 'Bad request detail' } }),
+    response(403, { error: { message: 'Forbidden detail' } }),
     response(429, {}),
     response(503, {}),
     response(200, null, true),
-    response(200, { unexpected: [] })
+    response(200, { threats: null })
   ];
   const adapter = createGoogleSafeBrowsingAdapter({
     ...CONFIG,
     fetchImpl: async () => responses.shift()
   });
 
-  for (let index = 0; index < 4; index += 1) {
-    assert.equal((await adapter.check(LOOKUP_URL)).status, 'error');
+  const results = [];
+  const resultCount = responses.length;
+  for (let index = 0; index < resultCount; index += 1) {
+    results.push(await adapter.check(LOOKUP_URL));
+  }
+  assert.ok(results.every((result) => result.status === 'error'));
+  for (const [result, status] of results.slice(0, 4).map((value, index) => [value, [400, 403, 429, 503][index]])) {
+    assert.match(result.summary, new RegExp(`HTTP ${status}`));
+    assert.doesNotMatch(result.summary, /test-key-not-for-network/);
   }
 });
 
