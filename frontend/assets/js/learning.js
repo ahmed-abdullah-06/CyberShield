@@ -19,6 +19,12 @@ function showError(error) {
   message.setAttribute('role', 'alert');
 }
 
+function showLoading(text) {
+  message.textContent = text;
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
+}
+
 function renderCategories(categories) {
   const options = categories.map((category) => {
     const option = document.createElement('option');
@@ -124,6 +130,7 @@ function renderProgress(progress) {
 }
 
 async function loadLessons() {
+  showLoading('Loading published lessons…');
   const params = new URLSearchParams({ limit: String(LESSON_PAGE_SIZE), offset: String(lessonOffset) });
   if (categoryFilter.value) params.set('categoryId', categoryFilter.value);
   const result = await apiRequest(`/lessons?${params.toString()}`);
@@ -133,10 +140,11 @@ async function loadLessons() {
     return loadLessons();
   }
   renderLessons(result.lessons, lessonTotal);
+  message.textContent = '';
 }
 
 async function load() {
-  message.textContent = '';
+  showLoading('Loading the learning center…');
   try {
     const [categoryData, progressData] = await Promise.all([
       apiRequest('/categories'),

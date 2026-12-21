@@ -40,33 +40,33 @@
 
       <section class="sg-section" aria-labelledby="tokens-title">
         <h2 id="tokens-title">1. Design tokens</h2>
-        <p>Values below are rendered from <code>tokens.css</code>; the hex text is documentation, not page styling.</p>
+        <p>Values below are rendered from <code>tokens.css</code>; page styles consume these named tokens.</p>
 
         <h3>Surfaces</h3>
         <div class="sg-swatches">
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-canvas);"></span><span class="sg-swatch__label">--bg-canvas<code class="sg-swatch__value">#090d16</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-surface);"></span><span class="sg-swatch__label">--bg-surface<code class="sg-swatch__value">#111827</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-elevated);"></span><span class="sg-swatch__label">--bg-elevated<code class="sg-swatch__value">#182234</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-input);"></span><span class="sg-swatch__label">--bg-input<code class="sg-swatch__value">#0d1320</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-canvas);"></span><span class="sg-swatch__label">--bg-canvas<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-surface);"></span><span class="sg-swatch__label">--bg-surface<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-elevated);"></span><span class="sg-swatch__label">--bg-elevated<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--bg-input);"></span><span class="sg-swatch__label">--bg-input<code class="sg-swatch__value">token</code></span></div>
         </div>
 
         <h3>Text and accents</h3>
         <div class="sg-swatches">
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-primary);"></span><span class="sg-swatch__label">--text-primary<code class="sg-swatch__value">#f8fafc</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-secondary);"></span><span class="sg-swatch__label">--text-secondary<code class="sg-swatch__value">#94a3b8</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-muted);"></span><span class="sg-swatch__label">--text-muted<code class="sg-swatch__value">#8492a8</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--accent-primary);"></span><span class="sg-swatch__label">--accent-primary<code class="sg-swatch__value">#0ea5e9</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-primary);"></span><span class="sg-swatch__label">--text-primary<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-secondary);"></span><span class="sg-swatch__label">--text-secondary<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--text-muted);"></span><span class="sg-swatch__label">--text-muted<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--accent-primary);"></span><span class="sg-swatch__label">--accent-primary<code class="sg-swatch__value">token</code></span></div>
         </div>
         <div class="alert alert--success sg-note">
-          <strong>Contrast fixed:</strong> <code>--text-muted</code> is now <code>#8492a8</code> — measured 5.62:1 on
+          <strong>Contrast fixed:</strong> <code>--text-muted</code> measures 5.62:1 on
           <code>--bg-surface</code>, 6.16:1 on canvas, and 5.05:1 on elevated, so it passes AA for normal text.
         </div>
 
         <h3>Risk and status colours — always paired with a text label</h3>
         <div class="sg-swatches">
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-low-text);"></span><span class="sg-swatch__label">--risk-low-text<code class="sg-swatch__value">#34d399</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-med-text);"></span><span class="sg-swatch__label">--risk-med-text<code class="sg-swatch__value">#fbbf24</code></span></div>
-          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-high-text);"></span><span class="sg-swatch__label">--risk-high-text<code class="sg-swatch__value">#f87171</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-low-text);"></span><span class="sg-swatch__label">--risk-low-text<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-med-text);"></span><span class="sg-swatch__label">--risk-med-text<code class="sg-swatch__value">token</code></span></div>
+          <div class="sg-swatch"><span class="sg-swatch__chip" style="background-color: var(--risk-high-text);"></span><span class="sg-swatch__label">--risk-high-text<code class="sg-swatch__value">token</code></span></div>
         </div>
       </section>
 
@@ -85,7 +85,7 @@
         <h2 id="buttons-title">3. Buttons and focus</h2>
         <p>Tab through the controls to see the visible <code>:focus-visible</code> ring.</p>
         <div class="alert alert--success sg-note">
-          <strong>Contrast fixed:</strong> the primary gradient's lighter stop is now <code>#0374b0</code> — measured 4.86:1 with <code>#f8fafc</code> button text, passing AA for normal-size text.
+          <strong>Contrast fixed:</strong> the primary gradient's lighter stop, <code>--btn-primary-from</code>, measures 4.86:1 with <code>--text-primary</code> button text, passing AA for normal-size text.
         </div>
         <div class="bento-card sg-focus-demo">
           <div class="sg-row">

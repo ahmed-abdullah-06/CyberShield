@@ -134,6 +134,7 @@ function renderResult(result) {
 
 async function startQuiz() {
   startButton.disabled = true;
+  setMessage('Starting quiz…', 'info');
   try {
     const data = await apiRequest(`/quizzes/${encodeURIComponent(quizId)}/attempts`, {
       method: 'POST',
@@ -163,6 +164,7 @@ quizForm.addEventListener('submit', async (event) => {
 
   const submitButton = quizForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
+  setMessage('Submitting your answers…', 'info');
   try {
     const data = await apiRequest(`/quiz-attempts/${encodeURIComponent(activeAttempt.attemptId)}/submit`, {
       method: 'POST',
@@ -193,10 +195,12 @@ quizForm.addEventListener('submit', async (event) => {
 startButton.addEventListener('click', startQuiz);
 
 async function load() {
+  setMessage('Loading quiz…', 'info');
   try {
     if (attemptId) {
       const data = await apiRequest(`/quiz-attempts/${encodeURIComponent(attemptId)}`);
       renderResult(data.result);
+      message.textContent = '';
       return;
     }
     if (!quizId) {
@@ -205,6 +209,7 @@ async function load() {
     }
     const data = await apiRequest(`/quizzes/${encodeURIComponent(quizId)}`);
     renderQuiz(data.quiz);
+    message.textContent = '';
   } catch (error) {
     showError(error);
   }

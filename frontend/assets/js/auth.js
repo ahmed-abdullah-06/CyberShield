@@ -13,8 +13,9 @@ function wireForm(form, endpoint, onSuccess) {
       password: form.elements.password?.value
     };
 
-    message.textContent = '';
+    message.textContent = 'Submitting…';
     message.className = 'auth-message';
+    message.setAttribute('role', 'status');
     submit.disabled = true;
 
     try {

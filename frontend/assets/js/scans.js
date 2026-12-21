@@ -17,7 +17,9 @@ function textCell(value) {
 }
 
 async function load() {
-  message.textContent = '';
+  message.textContent = 'Loading scan history…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
 
   try {
     const data = await apiRequest(`/scans?limit=${limit}&offset=${offset}`);
@@ -50,6 +52,7 @@ async function load() {
 
     body.replaceChildren(...rows);
     emptyState.hidden = data.scans.length > 0;
+    message.textContent = '';
 
     previous.disabled = offset === 0;
     next.disabled = offset + limit >= data.total;

@@ -82,7 +82,9 @@ function renderHistory(attempts) {
 }
 
 async function load() {
-  message.textContent = '';
+  message.textContent = 'Loading quizzes and attempt history…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
   try {
     const [quizzes, history] = await Promise.all([
       apiRequest('/quizzes?limit=100&offset=0'),
@@ -95,6 +97,7 @@ async function load() {
     }
     renderQuizzes(quizzes.quizzes);
     renderHistory(history.attempts);
+    message.textContent = '';
   } catch (error) {
     showError(error);
   }

@@ -69,10 +69,17 @@ function renderQuizzes() {
 }
 
 async function load() {
+  const showLoading = !message.classList.contains('alert--success');
+  if (showLoading) {
+    message.textContent = 'Loading quiz library…';
+    message.className = 'auth-message';
+    message.setAttribute('role', 'status');
+  }
   try {
     const data = await apiRequest('/admin/quizzes?limit=100&offset=0');
     quizzes = data.quizzes;
     renderQuizzes();
+    if (showLoading) message.textContent = '';
   } catch (error) {
     showError(error);
   }

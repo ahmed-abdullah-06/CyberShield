@@ -107,6 +107,9 @@ function renderActivity(activity) {
 }
 
 async function load() {
+  message.textContent = 'Loading your dashboard…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
   try {
     const [summary, activity] = await Promise.all([
       apiRequest('/dashboard/summary'),
@@ -114,6 +117,7 @@ async function load() {
     ]);
     renderSummary(summary.summary);
     renderActivity(activity.activity);
+    message.textContent = '';
   } catch (error) {
     showError(error);
   }

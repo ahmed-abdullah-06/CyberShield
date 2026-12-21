@@ -10,6 +10,7 @@ function report(text, kind) {
 }
 
 try {
+  report('Loading your profile…', 'info');
   const { user } = await apiRequest('/auth/me');
   document.getElementById('profile-name').textContent = user.name;
   document.getElementById('profile-email').textContent = user.email;
@@ -19,6 +20,7 @@ try {
   document.getElementById('profile-joined').textContent = new Date(user.created_at).toLocaleDateString();
   form.elements.name.value = user.name;
   form.elements.email.value = user.email;
+  message.textContent = '';
 } catch (error) {
   if (error.status === 401 || error.status === 403) {
     window.location.assign('/login.html');

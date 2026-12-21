@@ -2,7 +2,7 @@
 
 Cybersecurity Awareness & URL Threat Analysis Platform — university Web Technology project.
 
-**Current status: Phase 7 (dashboards and achievements).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, learning/progress features, secure quizzes, database-backed dashboards, and backend-awarded achievements are implemented.
+**Current status: Phase 8 (integration, QA, and documentation).** The application includes authentication, local URL analysis, optional Google Safe Browsing checks, learning and quiz workflows, database-backed dashboards, and backend-awarded achievements.
 
 ## Prerequisites
 
@@ -23,10 +23,14 @@ Copy-Item .env.example .env
 # Edit .env and set a real DATABASE_URL for your local PostgreSQL database.
 # Never commit .env — it is listed in .gitignore.
 
-# 3. Check the database connection (optional until PostgreSQL is configured)
+# 3. Create the schema and starter learning/quiz content
+npm run db:migrate
+npm run db:seed
+
+# 4. Check the database connection
 npm run db:check
 
-# 4. Start the server
+# 5. Start the server
 npm start
 # For auto-restart during development: npm run dev
 ```
@@ -44,6 +48,16 @@ Then open:
 - **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
 
+Project documentation:
+
+- [Software requirements specification](docs/SRS.md)
+- [ER diagram](docs/ER_DIAGRAM.md)
+- [Database guide](docs/DATABASE.md)
+- [API guide](docs/API.md)
+- [Security notes](docs/SECURITY.md)
+- [Testing guide](docs/TESTING.md)
+- [Runtime validation report](docs/runtime-validation-report.md)
+
 ## Commands
 
 | Command | What it does |
@@ -52,6 +66,7 @@ Then open:
 | `npm start` | Starts the Express server using `.env` if present. |
 | `npm run dev` | Same, with Node's built-in file watcher. |
 | `npm test` | Runs the built-in `node:test` suite (no test framework installed). |
+| `npm run test:e2e` | Runs live PostgreSQL-backed API journeys when `RUN_LIVE_E2E=true`; otherwise the three journey tests are skipped. |
 | `npm run db:check` | Runs `SELECT 1` against `DATABASE_URL` and exits 0 on success. |
 | `npm run db:migrate` | Applies versioned SQL migrations once each; safe to rerun. |
 | `npm run db:seed` | Ensures roles, categories, and starter lessons; demo accounts only with explicit opt-in. |
@@ -82,22 +97,22 @@ backend/
   tests/           env, health, auth, url-parser, detection-engine,
                    scan.repository, scans, threat-intel, threat-check.repository,
                    scans-threat-intel, learning, learning.repository, learning-admin,
-                   quiz, quiz.repository, quiz-admin
+                   quiz, quiz.repository, quiz-admin, e2e-support and live journeys
 frontend/
-  index.html, login.html, register.html, profile.html,
+  index.html, login.html, register.html, profile.html, dashboard.html,
   analyzer.html, scans.html, scan-report.html, learning.html, lesson.html,
   quizzes.html, quiz.html, style-guide.html,
-  admin/learning.html, admin/quizzes.html
+  admin/learning.html, admin/quizzes.html, admin/dashboard.html
   assets/css/      tokens.css, components.css, base.css, auth.css,
-                   analyzer.css, learning.css, quiz.css, style-guide.css
+                   analyzer.css, learning.css, quiz.css, dashboard.css, style-guide.css
   assets/js/       nav.js, api.js, auth.js, profile.js,
                    analyzer.js, scans.js, scan-report.js, learning.js,
                    lesson.js, admin-learning.js, quizzes.js, quiz.js,
-                   admin-quizzes.js
+                   admin-quizzes.js, dashboard.js, admin-dashboard.js
 database/
   migrations/      001–009 versioned SQL files
   migrate.js, seed.js
-docs/               Reserved for Phase 8 documentation
+docs/               SRS, ER diagram, database, API, security, testing, runtime report
 ```
 
 ## API response convention
@@ -119,7 +134,7 @@ Error:
 ## Design system and accessibility
 
 - `frontend/assets/css/tokens.css` contains the exact tokens from `DESIGN_SYSTEM.md`, plus a small, clearly marked set of implementation helper tokens for values used in the supplied component recipes.
-- Load order is **tokens → base → components → page-specific CSS**. Page CSS uses `var(--token)` only; no hardcoded hex colors.
+- Load order is **tokens → base → components → page-specific CSS**. Hex color values are defined only in `tokens.css`; the style guide references token names.
 - The shell and style guide use semantic HTML, a skip link, visible `:focus-visible` rings, `aria-expanded` on the mobile nav toggle, keyboard-dismissable modal, and a `prefers-reduced-motion` block.
 - **Contrast has been measured, not assumed, then fixed and re-measured.** The two Phase 1 failures were `--text-muted` (3.73:1 → now `#8492a8`, 5.62:1 on surface, 6.16:1 on canvas, 5.05:1 on elevated) and the primary gradient's lighter stop (3.91:1 → now `#0374b0`, 4.86:1 with `#f8fafc` button text). All previously passing pairs are unchanged. These specific combinations now meet the 4.5:1 AA threshold for normal text; the full interface still needs the Phase 8 accessibility pass before any overall AA claim.
 
@@ -345,3 +360,33 @@ Manual verification:
 5. Open the admin dashboard as a normal user and verify the API returns 403. Open the user dashboard while signed out and verify it redirects to login.
 
 Phase 7 is complete at the dashboard data and privacy exit criteria. No leaderboard is included.
+
+## Phase 8 — integration, QA, and documentation
+
+The final pass adds explicit loading feedback to data-driven pages, preserves the existing empty and error states, and keeps submitted content rendered as text. No schema migration was needed: the configured development database has migrations `001`–`009` recorded. The three live end-to-end API journeys create uniquely named test accounts/content and remove those records after each run; they use a no-op threat-intelligence adapter, so tests never call Google or a submitted URL.
+
+Run the live journeys from PowerShell after configuring `.env` and applying migrations:
+
+```powershell
+$env:RUN_LIVE_E2E = 'true'
+npm run test:e2e
+Remove-Item Env:\RUN_LIVE_E2E
+```
+
+The normal `npm test` command includes these test files but skips the live database journeys unless that environment variable is set. The test guide and runtime report document exact results and limits. Responsive, semantic, keyboard-focus, reduced-motion, and contrast checks are summarized in [docs/TESTING.md](docs/TESTING.md).
+
+Phase 8 deliverables: [requirements](docs/SRS.md), [ER model](docs/ER_DIAGRAM.md), [database](docs/DATABASE.md), [API](docs/API.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), and [runtime validation](docs/runtime-validation-report.md).
+
+### Viva demonstration and request flow
+
+**Suggested demo sequence**
+1. Register and sign in as a prepared learner account; point out that sessions are server-side and state-changing requests require CSRF protection.
+2. Submit a synthetic URL such as `https://example.test/login?token=demo-only#fragment`. Show the local heuristic report, redaction, and separate external-check status. Explain that the analyzer never visits the submitted destination.
+3. Open history and the saved report to show ownership-scoped persistence and that provider results are read from PostgreSQL rather than queried again.
+4. Complete a published lesson, then take a published quiz. Show learning progress and dashboard updates; confirm answer explanations appear only after submission.
+5. Show the user dashboard's real activity totals and awareness-score state. Use an account with no quiz attempts to demonstrate “Not enough activity yet.”
+6. Sign in with a prepared administrator account and show aggregate analytics/content management; emphasize that analytics do not return private URLs or hostnames.
+
+**Architecture/request flow**
+
+The browser sends same-origin REST requests to Express. Middleware loads the PostgreSQL-backed session, applies CSRF/authentication/role/ownership checks, and validates inputs before a thin controller calls a service. Services implement business rules and call repositories, which use parameterized PostgreSQL queries; the shared error handler returns consistent API responses. On a scan, CyberShield parses and analyzes the URL string locally, saves that result first, and optionally sends only its origin and path to the configured threat-intelligence provider. The provider result is stored separately, so a provider error cannot discard the local report. Quiz attempts use server-held snapshots; the repository validates and scores submissions transactionally, while public responses omit answer keys until submission. Dashboards aggregate the authenticated user's own records or privacy-safe admin totals.

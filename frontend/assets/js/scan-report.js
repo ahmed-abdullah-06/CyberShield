@@ -68,6 +68,9 @@ const scanId = new URLSearchParams(window.location.search).get('id');
 if (!scanId) {
   showError('No scan id was provided. Open a report from your scan history.');
 } else {
+  message.textContent = 'Loading saved scan report…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
   try {
     const { report } = await apiRequest(`/scans/${encodeURIComponent(scanId)}`);
 
@@ -86,6 +89,7 @@ if (!scanId) {
 
     renderIndicators(report.indicators);
     content.hidden = false;
+    message.textContent = '';
   } catch (error) {
     if (error.status === 401) {
       window.location.assign('/login.html');

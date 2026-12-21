@@ -118,6 +118,12 @@ function renderLessons() {
 }
 
 async function load() {
+  const showLoading = !message.classList.contains('alert--success');
+  if (showLoading) {
+    message.textContent = 'Loading learning content…';
+    message.className = 'auth-message';
+    message.setAttribute('role', 'status');
+  }
   try {
     const [categoryData, lessonData] = await Promise.all([
       apiRequest('/admin/categories'),
@@ -132,6 +138,7 @@ async function load() {
     }
     renderCategories();
     renderLessons();
+    if (showLoading) message.textContent = '';
   } catch (error) {
     showError(error);
   }

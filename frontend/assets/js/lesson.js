@@ -46,6 +46,9 @@ async function loadLesson() {
     showError({ status: 404 });
     return;
   }
+  message.textContent = 'Loading lesson…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
   try {
     const { lesson } = await apiRequest(`/lessons/${encodeURIComponent(lessonId)}`);
     document.title = `${lesson.title} — CyberShield`;
@@ -60,6 +63,8 @@ async function loadLesson() {
     contentCard.hidden = false;
     if (lesson.completed) {
       markCompleted(lesson.completedAt);
+    } else {
+      message.textContent = '';
     }
   } catch (error) {
     showError(error);

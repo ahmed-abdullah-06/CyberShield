@@ -84,6 +84,9 @@ function renderAnalytics(analytics) {
 }
 
 async function load() {
+  message.textContent = 'Loading platform analytics…';
+  message.className = 'auth-message';
+  message.setAttribute('role', 'status');
   try {
     const [dashboard, analytics] = await Promise.all([
       apiRequest('/admin/dashboard'),
@@ -91,6 +94,7 @@ async function load() {
     ]);
     renderDashboard(dashboard.dashboard);
     renderAnalytics(analytics.analytics);
+    message.textContent = '';
   } catch (error) {
     showError(error);
   }
