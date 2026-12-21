@@ -4,28 +4,25 @@
 document.addEventListener('DOMContentLoaded', () => {
   const navList = document.querySelector('.nav-list');
   if (navList) {
-    const hasLearningLink = [...navList.querySelectorAll('a')].some((link) => {
-      return new URL(link.href, window.location.href).pathname === '/learning.html';
-    });
-    if (!hasLearningLink) {
+    const links = [...navList.querySelectorAll('a')];
+    const hasPath = (path) => links.some((link) => new URL(link.href, window.location.href).pathname === path);
+    const addLinkAfter = (path, label, afterPath, activePaths) => {
+      if (hasPath(path)) return;
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.className = 'nav-link';
-      link.href = '/learning.html';
-      link.textContent = 'Learning';
-      if (['/learning.html', '/lesson.html'].includes(window.location.pathname)) {
-        link.setAttribute('aria-current', 'page');
-      }
+      link.href = path;
+      link.textContent = label;
+      if (activePaths.includes(window.location.pathname)) link.setAttribute('aria-current', 'page');
       item.append(link);
-      const analyzerLink = [...navList.querySelectorAll('a')].find((anchor) => {
-        return new URL(anchor.href, window.location.href).pathname === '/analyzer.html';
-      });
-      if (analyzerLink?.parentElement) {
-        analyzerLink.parentElement.after(item);
-      } else {
-        navList.prepend(item);
-      }
-    }
+      const precedingLink = links.find((anchor) => new URL(anchor.href, window.location.href).pathname === afterPath);
+      if (precedingLink?.parentElement) precedingLink.parentElement.after(item);
+      else navList.prepend(item);
+      links.push(link);
+    };
+
+    addLinkAfter('/learning.html', 'Learning', '/analyzer.html', ['/learning.html', '/lesson.html']);
+    addLinkAfter('/quizzes.html', 'Quizzes', '/learning.html', ['/quizzes.html', '/quiz.html']);
   }
 
   const toggle = document.querySelector('.nav-toggle');

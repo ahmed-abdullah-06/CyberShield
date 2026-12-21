@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administrator tools for CyberShield quizzes, questions, and answer options.">
+  <title>Manage quizzes — CyberShield</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="../index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../learning.html">Learning</a></li>
+          <li><a class="nav-link" href="../quizzes.html">Quizzes</a></li>
+          <li><a class="nav-link" href="learning.html">Manage learning</a></li>
+          <li><a class="nav-link" href="quizzes.html" aria-current="page">Manage quizzes</a></li>
+          <li><a class="nav-link" href="../profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="quiz-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Administrator</p>
+        <h1>Manage quizzes</h1>
+        <p>Build single-answer quizzes. A quiz can be published only when every question has at least two options and exactly one correct answer.</p>
+      </header>
+      <p id="admin-quiz-message" class="auth-message" aria-live="polite"></p>
+
+      <section class="bento-card admin-quiz-form-card" aria-labelledby="quiz-form-heading">
+        <h2 id="quiz-form-heading">Create quiz</h2>
+        <form id="quiz-form" class="quiz-form">
+          <input id="quiz-id" type="hidden">
+          <div class="form-field">
+            <label class="form-label" for="admin-quiz-title">Title</label>
+            <input id="admin-quiz-title" class="form-control" maxlength="200" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="admin-quiz-description">Description</label>
+            <textarea id="admin-quiz-description" class="form-control" maxlength="2000" rows="3"></textarea>
+          </div>
+          <div class="quiz-form-row">
+            <div class="form-field">
+              <label class="form-label" for="admin-quiz-difficulty">Difficulty</label>
+              <select id="admin-quiz-difficulty" class="form-control">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="admin-passing-score">Passing score (optional)</label>
+              <input id="admin-passing-score" class="form-control" type="number" min="0" max="100" step="0.01">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save quiz</button>
+            <button class="btn btn-secondary" id="reset-quiz-form" type="button">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="admin-quizzes-heading">
+        <h2 id="admin-quizzes-heading">Quiz library</h2>
+        <div id="admin-quiz-list" class="grid grid--2"></div>
+        <p id="admin-quizzes-empty" class="status-card" hidden>No quizzes have been created.</p>
+      </section>
+
+      <section id="question-manager" class="section" aria-labelledby="question-manager-heading" hidden>
+        <h2 id="question-manager-heading">Questions and options</h2>
+        <p id="selected-quiz-title" class="section-subtitle"></p>
+        <section class="bento-card" aria-labelledby="question-form-heading">
+          <h3 id="question-form-heading">Add a question</h3>
+          <form id="question-form" class="quiz-form">
+            <input id="question-id" type="hidden">
+            <div class="form-field">
+              <label class="form-label" for="admin-question-text">Question</label>
+              <textarea id="admin-question-text" class="form-control" maxlength="1000" rows="3" required></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="admin-question-explanation">Explanation shown after submission</label>
+              <textarea id="admin-question-explanation" class="form-control" maxlength="2000" rows="3"></textarea>
+            </div>
+            <div class="quiz-form-row">
+              <div class="form-field">
+                <label class="form-label" for="admin-question-points">Points</label>
+                <input id="admin-question-points" class="form-control" type="number" min="1" max="100" value="1" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="admin-question-order">Display order</label>
+                <input id="admin-question-order" class="form-control" type="number" min="0" max="10000" value="0" required>
+              </div>
+            </div>
+            <div id="new-question-options" class="quiz-form-row">
+              <fieldset class="quiz-option-editor">
+                <legend>Option 1</legend>
+                <label class="form-label" for="new-option-1">Option text</label>
+                <input id="new-option-1" class="form-control" maxlength="500" required>
+                <label class="quiz-correct-choice">
+                  <input type="radio" name="new-correct-option" value="0" required>
+                  Correct answer
+                </label>
+              </fieldset>
+              <fieldset class="quiz-option-editor">
+                <legend>Option 2</legend>
+                <label class="form-label" for="new-option-2">Option text</label>
+                <input id="new-option-2" class="form-control" maxlength="500" required>
+                <label class="quiz-correct-choice">
+                  <input type="radio" name="new-correct-option" value="1" required>
+                  Correct answer
+                </label>
+              </fieldset>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save question</button>
+              <button class="btn btn-secondary" id="reset-question-form" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+        <div id="admin-question-list" class="quiz-admin-questions"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — manage quiz content securely.</p></div></footer>
+  <script src="../assets/js/nav.js" defer></script>
+  <script src="../assets/js/admin-quizzes.js" type="module"></script>
+</body>
+</html>

@@ -20,6 +20,9 @@ import { createThreatIntelAdapter } from './services/threat-intel/index.js';
 import { createThreatCheckRepository } from './repositories/threat-check.repository.js';
 import { createLearningRepository } from './repositories/learning.repository.js';
 import { createLearningService } from './services/learning.service.js';
+import { createQuizRepository } from './repositories/quiz.repository.js';
+import { createQuizService } from './services/quiz.service.js';
+import { createQuizRoutes } from './routes/quiz.routes.js';
 import * as defaultUserRepository from './repositories/user.repository.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
@@ -36,7 +39,9 @@ export function createApp({
   threatCheckRepository = createThreatCheckRepository(),
   scanService = createScanService({ threatIntelAdapter, threatCheckRepository }),
   learningRepository = createLearningRepository(),
-  learningService = createLearningService({ learningRepository })
+  learningService = createLearningService({ learningRepository }),
+  quizRepository = createQuizRepository(),
+  quizService = createQuizService({ quizRepository })
 } = {}) {
   const app = express();
 
@@ -54,8 +59,9 @@ export function createApp({
   app.use('/api/health', createHealthRoutes(createHealthController({ checkDatabase })));
   app.use('/api/auth', createAuthRoutes({ authService, authenticate }));
   app.use('/api/users', createUserRoutes({ authenticate, userRepository }));
-  app.use('/api/admin', createAdminRoutes({ authenticate, userRepository, learningService }));
+  app.use('/api/admin', createAdminRoutes({ authenticate, userRepository, learningService, quizService }));
   app.use('/api/scans', createScanRoutes({ authenticate, scanService }));
+  app.use('/api', createQuizRoutes({ authenticate, quizService }));
   app.use('/api', createLearningRoutes({ authenticate, learningService }));
 
   // Same-origin frontend. Cookies are first-party, so no CORS layer is needed.

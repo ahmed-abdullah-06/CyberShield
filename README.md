@@ -2,7 +2,7 @@
 
 Cybersecurity Awareness & URL Threat Analysis Platform — university Web Technology project.
 
-**Current status: Phase 5 (learning center).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, and learning/progress features are implemented. Quizzes and dashboards are not included in this phase.
+**Current status: Phase 6 (quiz engine).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, learning/progress features, and secure quizzes are implemented. Dashboards are not included in this phase.
 
 ## Prerequisites
 
@@ -37,6 +37,8 @@ Then open:
 - **URL analyzer:** <http://localhost:5000/analyzer.html>
 - **Scan history:** <http://localhost:5000/scans.html>
 - **Learning center:** <http://localhost:5000/learning.html>
+- **Quizzes:** <http://localhost:5000/quizzes.html>
+- **Admin quiz manager:** <http://localhost:5000/admin/quizzes.html>
 - **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
 
@@ -58,34 +60,38 @@ Then open:
 backend/
   src/
     config/        env.js, database.js, session.js, analyzer-rules.js
-    controllers/   health, auth, user, admin, scan, learning
-    routes/        health, auth, user, admin, scan, learning
+    controllers/   health, auth, user, admin, scan, learning, quiz
+    routes/        health, auth, user, admin, scan, learning, quiz
     middleware/    authenticate, authorize, csrf, ownership, validate,
                    error-handler, not-found
     repositories/  user.repository.js, scan.repository.js,
-                   threat-check.repository.js, learning.repository.js
+                   threat-check.repository.js, learning.repository.js,
+                   quiz.repository.js
     services/      auth.service.js, url-parser.js, detection-engine.js,
                    risk-scoring.js, scan-service.js, threat-intel/,
-                   learning.service.js
-    validators/    auth, user, scan, learning
+                   learning.service.js, quiz.service.js
+    validators/    auth, user, scan, learning, quiz
     utils/         api-response.js, app-error.js
     app.js         Express app factory (injectable fakes for tests)
     server.js      Entry point and graceful shutdown
   scripts/         check-database.js
   tests/           env, health, auth, url-parser, detection-engine,
                    scan.repository, scans, threat-intel, threat-check.repository,
-                   scans-threat-intel, learning, learning.repository, learning-admin
+                   scans-threat-intel, learning, learning.repository, learning-admin,
+                   quiz, quiz.repository, quiz-admin
 frontend/
   index.html, login.html, register.html, profile.html,
-  analyzer.html, scans.html, scan-report.html, learning.html,
-  lesson.html, style-guide.html, admin/learning.html
+  analyzer.html, scans.html, scan-report.html, learning.html, lesson.html,
+  quizzes.html, quiz.html, style-guide.html,
+  admin/learning.html, admin/quizzes.html
   assets/css/      tokens.css, components.css, base.css, auth.css,
-                   analyzer.css, learning.css, style-guide.css
+                   analyzer.css, learning.css, quiz.css, style-guide.css
   assets/js/       nav.js, api.js, auth.js, profile.js,
                    analyzer.js, scans.js, scan-report.js, learning.js,
-                   lesson.js, admin-learning.js
+                   lesson.js, admin-learning.js, quizzes.js, quiz.js,
+                   admin-quizzes.js
 database/
-  migrations/      001–007 versioned SQL files
+  migrations/      001–008 versioned SQL files
   migrate.js, seed.js
 docs/               Reserved for Phase 8 documentation
 ```
@@ -180,7 +186,7 @@ Manual verification:
 5. Try a `file://` URL, a malformed string, and a URL over 2048 characters; each should be rejected without a saved scan.
 6. Sign in as a second user and try the first user's report URL; the server should return 404.
 
-## Phase 4 — external threat intelligence (current phase)
+## Phase 4 — external threat intelligence (completed)
 
 Migration `007_threat_check_details.sql` adds the summary, redacted lookup URL, and request duration to `threat_checks`.
 External checks are optional. The local analyzer saves first, then performs a bounded provider check; saved reports read the stored result and never make a second provider request.
@@ -249,4 +255,43 @@ Manual verification:
 4. Open `/admin/learning.html` as an administrator. Create a draft lesson, edit it, publish/unpublish it, and delete it. Confirm the draft is hidden from normal users and published content appears.
 5. Try the admin API as a normal user and confirm it returns 403. Try deleting a category that still has lessons and confirm the API explains the conflict.
 
-Phase 5 is complete at the learning-center exit criteria. Phase 6 (quizzes) has not started.
+Phase 5 is complete at the learning-center exit criteria.
+
+## Phase 6 — quiz engine
+
+Migration `008_quiz_attempt_snapshots.sql` adds the start timestamp and a server-only content snapshot to each attempt, allows an unfinished attempt to have no completion time, and stores the selected option text for historical results. Existing attempts are backfilled from their current quiz content. The snapshot means question, option, explanation, or quiz edits do not change submitted results; questions cannot be deleted after an attempt exists, and the database already prevents deleting a quiz with attempts.
+
+Authenticated user endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/quizzes?limit=20&offset=0` | Lists published quizzes only. |
+| `GET /api/quizzes/:quizId` | Returns quiz questions and options without correct-answer flags or explanations. |
+| `POST /api/quizzes/:quizId/attempts` | Creates an attempt and captures an immutable content snapshot. |
+| `POST /api/quiz-attempts/:attemptId/submit` | Submits one answer per question; the server validates, scores, and persists the whole submission in one transaction. |
+| `GET /api/quiz-attempts?limit=20&offset=0` | Lists only the caller's submitted attempts. |
+| `GET /api/quiz-attempts/:attemptId` | Returns the caller's submitted result and explanations; incomplete and foreign attempts return 404. |
+
+Administrator endpoints are protected by the existing backend authentication and `admin` role middleware at `/api/admin/quizzes`, `/api/admin/questions`, and `/api/admin/options`. They provide quiz list/detail/create/update/delete and publish/unpublish, question create/update/delete, and option create/update/delete. New quizzes are drafts. Publishing requires 1–100 questions, each with 2–12 options and exactly one correct option. Admin content writes use parameterized SQL and transactions where related rows change together.
+
+The attempt snapshot keeps question and option IDs, text, explanations, point values, passing threshold, and the correct answer on the server. Public quiz/detail and active-attempt responses explicitly project only safe fields. Submission validation rejects client-supplied scores, unknown fields, repeated questions, questions outside the attempt's quiz, options outside their question, incomplete answer sets, and repeat submissions. The score is a weighted percentage (`earned points / total points`), calculated by the repository while the attempt row is locked inside the same transaction that inserts answers and completes the attempt.
+
+`npm run db:seed` adds two original published starter quizzes with questions and options. It does not overwrite existing quiz content or publication choices, and seeding remains disabled in production.
+
+Run the migration, seed data, and full test suite:
+
+```powershell
+npm run db:migrate
+npm run db:seed
+npm test
+```
+
+Manual verification:
+1. Sign in as a regular user and open <http://localhost:5000/quizzes.html>. Confirm only published quizzes appear.
+2. Open a quiz, start an attempt, and inspect its network responses: `isCorrect`, `is_correct`, correct-option IDs, and explanations must be absent until submission.
+3. Answer every question and submit. Confirm the result, correct/incorrect labels, explanations, score, and history entry appear; reload the result link and confirm it is unchanged.
+4. Open <http://localhost:5000/admin/quizzes.html> as an administrator. Create a draft quiz, add questions/options, update them, publish/unpublish, and delete content without attempts. Confirm incomplete quizzes cannot be published.
+5. As a normal user, call an admin quiz endpoint and confirm 403. Try another user's attempt ID and confirm 404. The automated tests also cover client-supplied scores, duplicate answers, invalid options, cross-question options, and transactional rollback.
+6. Edit a quiz after a completed attempt and confirm its saved result still shows the original content and score.
+
+Phase 6 is complete at the secure quiz-engine exit criteria. Dashboards and achievements remain out of scope.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice cybersecurity awareness with published CyberShield quizzes.">
+  <title>Quizzes — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="learning.html">Learning</a></li>
+          <li><a class="nav-link" href="quizzes.html" aria-current="page">Quizzes</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="quiz-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Knowledge check</p>
+        <h1>Cybersecurity quizzes</h1>
+        <p>Practice with published quizzes. Your score and explanations appear after you submit.</p>
+      </header>
+      <p id="quiz-list-message" class="auth-message" aria-live="polite"></p>
+
+      <section class="section" aria-labelledby="published-quizzes-heading">
+        <h2 id="published-quizzes-heading">Published quizzes</h2>
+        <div id="published-quizzes" class="grid grid--2"></div>
+        <p id="published-quizzes-empty" class="status-card" hidden>No published quizzes are available yet.</p>
+      </section>
+
+      <section class="section" aria-labelledby="attempt-history-heading">
+        <h2 id="attempt-history-heading">Your submitted attempts</h2>
+        <div id="quiz-attempt-history" class="grid grid--2"></div>
+        <p id="quiz-history-empty" class="status-card" hidden>No submitted attempts yet. Complete a quiz to see your history here.</p>
+        <div class="pagination" aria-label="Attempt history pages">
+          <button class="btn btn-secondary" id="history-previous" type="button" disabled>Previous</button>
+          <span id="history-page" aria-live="polite"></span>
+          <button class="btn btn-secondary" id="history-next" type="button" disabled>Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — practice, learn, and improve.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/quizzes.js" type="module"></script>
+</body>
+</html>

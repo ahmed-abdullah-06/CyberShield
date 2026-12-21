@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take a CyberShield cybersecurity awareness quiz.">
+  <title>Quiz — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="learning.html">Learning</a></li>
+          <li><a class="nav-link" href="quizzes.html" aria-current="page">Quizzes</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="quiz-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow" id="quiz-difficulty"></p>
+        <h1 id="quiz-title">Loading quiz...</h1>
+        <p id="quiz-description"></p>
+      </header>
+      <p id="quiz-message" class="auth-message" aria-live="polite"></p>
+
+      <section id="quiz-start-card" class="bento-card quiz-start-card" hidden>
+        <p id="quiz-question-count" class="form-help"></p>
+        <p>Choose one answer for every question. Your result and explanations are shown only after submission.</p>
+        <button id="start-quiz" class="btn btn-primary" type="button">Start quiz</button>
+      </section>
+
+      <form id="quiz-form" class="quiz-question-list" hidden>
+        <div id="quiz-questions"></div>
+        <div class="quiz-submit-row">
+          <p>Review your selections before submitting. Answers cannot be changed after submission.</p>
+          <button class="btn btn-primary" type="submit">Submit answers</button>
+        </div>
+      </form>
+
+      <section id="quiz-result" class="bento-card quiz-result" aria-labelledby="quiz-result-heading" hidden>
+        <h2 id="quiz-result-heading">Your result</h2>
+        <p id="quiz-result-summary"></p>
+        <div id="quiz-result-questions" class="quiz-question-list"></div>
+        <a class="btn btn-secondary" href="quizzes.html">Back to quizzes and history</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — quiz scoring is calculated on the server.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/quiz.js" type="module"></script>
+</body>
+</html>

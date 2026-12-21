@@ -1,13 +1,15 @@
 import { Router } from 'express';
 import { createAdminController } from '../controllers/admin.controller.js';
 import { createAdminLearningController } from '../controllers/admin-learning.controller.js';
+import { createAdminQuizController } from '../controllers/admin-quiz.controller.js';
 import { authorize } from '../middleware/authorize.js';
 import { asyncHandler } from '../middleware/validate.js';
 
-export function createAdminRoutes({ authenticate, userRepository, learningService }) {
+export function createAdminRoutes({ authenticate, userRepository, learningService, quizService }) {
   const router = Router();
   const controller = createAdminController({ userRepository });
   const learningController = createAdminLearningController({ learningService });
+  const quizController = createAdminQuizController({ quizService });
 
   router.use(authenticate, authorize('admin'));
 
@@ -26,6 +28,20 @@ export function createAdminRoutes({ authenticate, userRepository, learningServic
   router.patch('/lessons/:lessonId/publish', asyncHandler(learningController.publishLesson));
   router.patch('/lessons/:lessonId/unpublish', asyncHandler(learningController.unpublishLesson));
   router.delete('/lessons/:lessonId', asyncHandler(learningController.deleteLesson));
+
+  router.get('/quizzes', asyncHandler(quizController.list));
+  router.post('/quizzes', asyncHandler(quizController.create));
+  router.get('/quizzes/:quizId', asyncHandler(quizController.get));
+  router.patch('/quizzes/:quizId', asyncHandler(quizController.update));
+  router.patch('/quizzes/:quizId/publish', asyncHandler(quizController.publish));
+  router.patch('/quizzes/:quizId/unpublish', asyncHandler(quizController.unpublish));
+  router.delete('/quizzes/:quizId', asyncHandler(quizController.remove));
+  router.post('/quizzes/:quizId/questions', asyncHandler(quizController.createQuestion));
+  router.patch('/questions/:questionId', asyncHandler(quizController.updateQuestion));
+  router.delete('/questions/:questionId', asyncHandler(quizController.deleteQuestion));
+  router.post('/questions/:questionId/options', asyncHandler(quizController.createOption));
+  router.patch('/options/:optionId', asyncHandler(quizController.updateOption));
+  router.delete('/options/:optionId', asyncHandler(quizController.deleteOption));
 
   return router;
 }
