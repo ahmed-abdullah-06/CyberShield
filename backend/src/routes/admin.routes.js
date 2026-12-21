@@ -2,19 +2,23 @@ import { Router } from 'express';
 import { createAdminController } from '../controllers/admin.controller.js';
 import { createAdminLearningController } from '../controllers/admin-learning.controller.js';
 import { createAdminQuizController } from '../controllers/admin-quiz.controller.js';
+import { createDashboardController } from '../controllers/dashboard.controller.js';
 import { authorize } from '../middleware/authorize.js';
 import { asyncHandler } from '../middleware/validate.js';
 
-export function createAdminRoutes({ authenticate, userRepository, learningService, quizService }) {
+export function createAdminRoutes({ authenticate, userRepository, learningService, quizService, dashboardService }) {
   const router = Router();
   const controller = createAdminController({ userRepository });
   const learningController = createAdminLearningController({ learningService });
   const quizController = createAdminQuizController({ quizService });
+  const dashboardController = createDashboardController({ dashboardService });
 
   router.use(authenticate, authorize('admin'));
 
   router.get('/users', asyncHandler(controller.listUsers));
   router.patch('/users/:userId/status', asyncHandler(controller.setStatus));
+  router.get('/dashboard', asyncHandler(dashboardController.adminDashboard));
+  router.get('/analytics', asyncHandler(dashboardController.adminAnalytics));
 
   router.get('/categories', asyncHandler(learningController.listCategories));
   router.post('/categories', asyncHandler(learningController.createCategory));

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aggregate CyberShield platform analytics for administrators.">
+  <title>Administrator dashboard — CyberShield</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="../index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="dashboard.html" aria-current="page">Admin dashboard</a></li>
+          <li><a class="nav-link" href="learning.html">Manage learning</a></li>
+          <li><a class="nav-link" href="quizzes.html">Manage quizzes</a></li>
+          <li><a class="nav-link" href="../profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="dashboard-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Administrator</p>
+        <h1>Platform dashboard</h1>
+        <p>Aggregate usage, learning participation, risk classifications, and provider operations.</p>
+      </header>
+      <p id="admin-dashboard-message" class="auth-message" aria-live="polite"></p>
+      <p class="alert alert--info">Analytics are aggregated. Private URL contents, hostnames, and individual scan records are not included.</p>
+
+      <section aria-labelledby="admin-overview-heading">
+        <h2 id="admin-overview-heading" class="visually-hidden">Platform overview</h2>
+        <div class="dashboard-kpis">
+          <article class="bento-card dashboard-kpi">
+            <h3>Registered users</h3>
+            <p id="admin-total-users" class="dashboard-kpi__value">Loading…</p>
+            <p id="admin-active-users" class="dashboard-kpi__note">Active accounts</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>Total URL scans</h3>
+            <p id="admin-total-scans" class="dashboard-kpi__value">Loading…</p>
+            <p class="dashboard-kpi__note">Persisted local analyses</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>Published lessons</h3>
+            <p id="admin-published-lessons" class="dashboard-kpi__value">Loading…</p>
+            <p class="dashboard-kpi__note">Available to learners</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>Published quizzes</h3>
+            <p id="admin-published-quizzes" class="dashboard-kpi__value">Loading…</p>
+            <p class="dashboard-kpi__note">Available to learners</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="dashboard-panels">
+        <section class="bento-card" aria-labelledby="risk-heading">
+          <h2 id="risk-heading">Local risk distribution</h2>
+          <p class="dashboard-muted">Counts are based on persisted local classifications.</p>
+          <ul id="risk-distribution" class="dashboard-stat-list"></ul>
+        </section>
+        <section class="bento-card" aria-labelledby="quiz-participation-heading">
+          <h2 id="quiz-participation-heading">Quiz participation</h2>
+          <dl id="quiz-participation" class="dashboard-definition-list">
+            <div><dt>Submitted attempts</dt><dd id="quiz-attempt-count">Loading…</dd></div>
+            <div><dt>Unique participants</dt><dd id="quiz-participant-count">Loading…</dd></div>
+            <div><dt>Average score</dt><dd id="quiz-average-score">Loading…</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="dashboard-panels">
+        <section class="bento-card" aria-labelledby="indicators-heading">
+          <h2 id="indicators-heading">Most common indicators</h2>
+          <ul id="common-indicators" class="dashboard-activity-list"></ul>
+          <p id="indicators-empty" class="status-card" hidden>No scan indicators are recorded yet.</p>
+        </section>
+        <section class="bento-card" aria-labelledby="provider-heading">
+          <h2 id="provider-heading">Threat intelligence operations</h2>
+          <p class="dashboard-muted">Provider counts show recorded outcomes only; unknown and error are not clean results.</p>
+          <ul id="provider-status" class="dashboard-activity-list"></ul>
+          <p id="provider-empty" class="status-card" hidden>No provider checks are recorded yet.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container"><p>CyberShield — administrator aggregate analytics.</p></div></footer>
+  <script src="../assets/js/nav.js" defer></script>
+  <script src="../assets/js/admin-dashboard.js" type="module"></script>
+</body>
+</html>

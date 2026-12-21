@@ -23,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     addLinkAfter('/learning.html', 'Learning', '/analyzer.html', ['/learning.html', '/lesson.html']);
     addLinkAfter('/quizzes.html', 'Quizzes', '/learning.html', ['/quizzes.html', '/quiz.html']);
+    addLinkAfter('/dashboard.html', 'Dashboard', '/quizzes.html', ['/dashboard.html']);
+    if (window.location.pathname.startsWith('/admin/')) {
+      addLinkAfter('/admin/dashboard.html', 'Admin dashboard', '/admin/learning.html', ['/admin/dashboard.html']);
+    }
   }
 
   const toggle = document.querySelector('.nav-toggle');

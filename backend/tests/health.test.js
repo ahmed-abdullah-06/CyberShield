@@ -85,7 +85,9 @@ test('login, register, profile, and learning pages are served', async (t) => {
     'profile.html',
     'learning.html',
     'lesson.html',
-    'admin/learning.html'
+    'admin/learning.html',
+    'dashboard.html',
+    'admin/dashboard.html'
   ]) {
     const response = await fetch(`${base}/${page}`);
     assert.equal(response.status, 200, page);

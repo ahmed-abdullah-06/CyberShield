@@ -23,7 +23,12 @@ import { createLearningService } from './services/learning.service.js';
 import { createQuizRepository } from './repositories/quiz.repository.js';
 import { createQuizService } from './services/quiz.service.js';
 import { createQuizRoutes } from './routes/quiz.routes.js';
+import { createDashboardRoutes } from './routes/dashboard.routes.js';
 import * as defaultUserRepository from './repositories/user.repository.js';
+import { createDashboardRepository } from './repositories/dashboard.repository.js';
+import { createAchievementRepository } from './repositories/achievement.repository.js';
+import { createAchievementService } from './services/achievement.service.js';
+import { createDashboardService } from './services/dashboard.service.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 
@@ -41,7 +46,11 @@ export function createApp({
   learningRepository = createLearningRepository(),
   learningService = createLearningService({ learningRepository }),
   quizRepository = createQuizRepository(),
-  quizService = createQuizService({ quizRepository })
+  quizService = createQuizService({ quizRepository }),
+  dashboardRepository = createDashboardRepository(),
+  achievementRepository = createAchievementRepository(),
+  achievementService = createAchievementService({ achievementRepository }),
+  dashboardService = createDashboardService({ dashboardRepository, achievementService })
 } = {}) {
   const app = express();
 
@@ -59,7 +68,14 @@ export function createApp({
   app.use('/api/health', createHealthRoutes(createHealthController({ checkDatabase })));
   app.use('/api/auth', createAuthRoutes({ authService, authenticate }));
   app.use('/api/users', createUserRoutes({ authenticate, userRepository }));
-  app.use('/api/admin', createAdminRoutes({ authenticate, userRepository, learningService, quizService }));
+  app.use('/api/admin', createAdminRoutes({
+    authenticate,
+    userRepository,
+    learningService,
+    quizService,
+    dashboardService
+  }));
+  app.use('/api/dashboard', createDashboardRoutes({ authenticate, dashboardService }));
   app.use('/api/scans', createScanRoutes({ authenticate, scanService }));
   app.use('/api', createQuizRoutes({ authenticate, quizService }));
   app.use('/api', createLearningRoutes({ authenticate, learningService }));

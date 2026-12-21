@@ -2,7 +2,7 @@
 
 Cybersecurity Awareness & URL Threat Analysis Platform — university Web Technology project.
 
-**Current status: Phase 6 (quiz engine).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, learning/progress features, and secure quizzes are implemented. Dashboards are not included in this phase.
+**Current status: Phase 7 (dashboards and achievements).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, learning/progress features, secure quizzes, database-backed dashboards, and backend-awarded achievements are implemented.
 
 ## Prerequisites
 
@@ -38,6 +38,8 @@ Then open:
 - **Scan history:** <http://localhost:5000/scans.html>
 - **Learning center:** <http://localhost:5000/learning.html>
 - **Quizzes:** <http://localhost:5000/quizzes.html>
+- **User dashboard:** <http://localhost:5000/dashboard.html>
+- **Admin dashboard:** <http://localhost:5000/admin/dashboard.html> (administrator role required)
 - **Admin quiz manager:** <http://localhost:5000/admin/quizzes.html>
 - **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
@@ -60,16 +62,18 @@ Then open:
 backend/
   src/
     config/        env.js, database.js, session.js, analyzer-rules.js
-    controllers/   health, auth, user, admin, scan, learning, quiz
-    routes/        health, auth, user, admin, scan, learning, quiz
+    controllers/   health, auth, user, admin, scan, learning, quiz, dashboard
+    routes/        health, auth, user, admin, scan, learning, quiz, dashboard
     middleware/    authenticate, authorize, csrf, ownership, validate,
                    error-handler, not-found
     repositories/  user.repository.js, scan.repository.js,
                    threat-check.repository.js, learning.repository.js,
-                   quiz.repository.js
+                   quiz.repository.js, dashboard.repository.js,
+                   achievement.repository.js
     services/      auth.service.js, url-parser.js, detection-engine.js,
                    risk-scoring.js, scan-service.js, threat-intel/,
-                   learning.service.js, quiz.service.js
+                   learning.service.js, quiz.service.js, dashboard.service.js,
+                   achievement.service.js
     validators/    auth, user, scan, learning, quiz
     utils/         api-response.js, app-error.js
     app.js         Express app factory (injectable fakes for tests)
@@ -91,7 +95,7 @@ frontend/
                    lesson.js, admin-learning.js, quizzes.js, quiz.js,
                    admin-quizzes.js
 database/
-  migrations/      001–008 versioned SQL files
+  migrations/      001–009 versioned SQL files
   migrate.js, seed.js
 docs/               Reserved for Phase 8 documentation
 ```
@@ -294,4 +298,50 @@ Manual verification:
 5. As a normal user, call an admin quiz endpoint and confirm 403. Try another user's attempt ID and confirm 404. The automated tests also cover client-supplied scores, duplicate answers, invalid options, cross-question options, and transactional rollback.
 6. Edit a quiz after a completed attempt and confirm its saved result still shows the original content and score.
 
-Phase 6 is complete at the secure quiz-engine exit criteria. Dashboards and achievements remain out of scope.
+Phase 6 is complete at the secure quiz-engine exit criteria.
+
+## Phase 7 — dashboards and achievements
+
+Migration `009_dashboard_achievements.sql` adds stable `criteria_key` values to achievement definitions and seeds six achievement types. It does not replace or rewrite scan, learning, or quiz records.
+
+Authenticated user endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/dashboard/summary` | User-scoped scan, learning, quiz, awareness-score, and achievement summary. The server evaluates eligible achievements idempotently before returning this summary. |
+| `GET /api/dashboard/activity` | The caller's five latest saved scans and five latest submitted quiz attempts. |
+
+Administrator endpoints require the existing `admin` role middleware:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/admin/dashboard` | Aggregate user/account counts, scan risk distribution, published content counts, and quiz participation. |
+| `GET /api/admin/analytics` | Aggregate indicator frequencies and provider outcome counts. It does not select URL contents, hostnames, scan IDs, or user identifiers. |
+
+The Cyber Awareness Score is `(0.70 × average submitted quiz percentage) + (0.30 × published lesson completion percentage)`. Each input is bounded to 0–100; with no submitted quiz attempts, the API returns a `null` score and `not_enough_activity` state, which the UI presents as **“Not enough activity yet.”** This is a learning activity measure, not a measure of a person's security or phishing risk.
+
+Achievement rules are evaluated from PostgreSQL records and use the unique `(user_id, achievement_id)` constraint with `ON CONFLICT DO NOTHING`. The rules are first scan, first completed lesson, first submitted quiz, any completed lesson in the Phishing category, five distinct completed lessons, and any submitted quiz score above 80%. Repeated scans do not create repeat awards or points.
+
+Metric sources:
+- User scan totals and high-risk scans: `url_scans`, scoped by the authenticated `user_id`; high risk means `classification = 'high'`.
+- Lesson totals and completion percentage: published rows in `lessons` and the caller's completed `lesson_progress` rows.
+- Average quiz percentage and participation: submitted `quiz_attempts` rows (`score IS NOT NULL`).
+- Recent activity: the caller's own `url_scans` and submitted `quiz_attempts`.
+- Achievements: `user_achievements` joined with `achievements`; eligibility derives from scans, lesson progress/category, and submitted quiz scores.
+- Admin aggregates: `users`, `url_scans`, `scan_indicators`, published `lessons`/`quizzes`, submitted `quiz_attempts`, and grouped `threat_checks` outcomes.
+
+Apply the migration and run the complete test suite:
+
+```powershell
+npm run db:migrate
+npm test
+```
+
+Manual verification:
+1. Sign in as a regular user and open <http://localhost:5000/dashboard.html>. Confirm counts match that account's own saved scans, completed lessons, and submitted quiz history.
+2. With no submitted quiz, confirm the awareness score says “Not enough activity yet.” After completing a quiz, check that the displayed score uses the documented weighted formula.
+3. Complete one scan, a lesson, and a quiz; reload the dashboard and verify each relevant achievement is awarded once. Repeat a scan and confirm it does not add another award.
+4. Open <http://localhost:5000/admin/dashboard.html> as an administrator. Verify aggregate counts and risk/provider statuses; confirm neither dashboard API response contains URL, hostname, scan ID, or user ID fields.
+5. Open the admin dashboard as a normal user and verify the API returns 403. Open the user dashboard while signed out and verify it redirects to login.
+
+Phase 7 is complete at the dashboard data and privacy exit criteria. No leaderboard is included.

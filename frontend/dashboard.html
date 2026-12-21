@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your CyberShield learning progress, URL scan activity, and achievements.">
+  <title>Dashboard — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="learning.html">Learning</a></li>
+          <li><a class="nav-link" href="quizzes.html">Quizzes</a></li>
+          <li><a class="nav-link" href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="dashboard-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Your activity</p>
+        <h1>Dashboard</h1>
+        <p>Your saved scans, learning progress, quiz performance, and achievements.</p>
+      </header>
+      <p id="dashboard-message" class="auth-message" aria-live="polite"></p>
+
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading" class="visually-hidden">Overview</h2>
+        <div id="dashboard-kpis" class="dashboard-kpis">
+          <article class="bento-card dashboard-kpi">
+            <h3>Cyber Awareness Score</h3>
+            <p id="awareness-score" class="dashboard-kpi__value">Loading…</p>
+            <p id="awareness-note" class="dashboard-kpi__note">Learning activity measure</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>URLs analyzed</h3>
+            <p id="total-scans" class="dashboard-kpi__value">Loading…</p>
+            <p class="dashboard-kpi__note">Your saved local analyses</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>High-risk scans</h3>
+            <p id="high-risk-scans" class="dashboard-kpi__value">Loading…</p>
+            <p class="dashboard-kpi__note">Local classification only</p>
+          </article>
+          <article class="bento-card dashboard-kpi">
+            <h3>Lessons completed</h3>
+            <p id="completed-lessons" class="dashboard-kpi__value">Loading…</p>
+            <p id="lessons-available" class="dashboard-kpi__note">Published lessons</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="dashboard-panels">
+        <section class="bento-card" aria-labelledby="learning-heading">
+          <div class="dashboard-panel__heading">
+            <div>
+              <h2 id="learning-heading">Learning progress</h2>
+              <p id="learning-summary" class="dashboard-muted">Loading progress…</p>
+            </div>
+            <strong id="learning-percentage" class="dashboard-progress-value">—</strong>
+          </div>
+          <div id="learning-progress-bar" class="progress-track" role="progressbar"
+               aria-label="Published lessons completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="learning-progress-fill"></span>
+          </div>
+          <p id="average-quiz-score" class="dashboard-detail">Average quiz score: loading…</p>
+          <ul id="learning-categories" class="dashboard-category-list"></ul>
+          <a class="btn btn-secondary" href="learning.html">Continue learning</a>
+        </section>
+
+        <section class="bento-card" aria-labelledby="achievements-heading">
+          <div class="dashboard-panel__heading">
+            <div>
+              <h2 id="achievements-heading">Achievements</h2>
+              <p class="dashboard-muted">Earned from activity recorded by CyberShield.</p>
+            </div>
+          </div>
+          <ul id="achievements-list" class="dashboard-achievements"></ul>
+          <p id="achievements-empty" class="status-card" hidden>No achievements yet. Complete a lesson or quiz to get started.</p>
+        </section>
+      </div>
+
+      <div class="dashboard-panels dashboard-panels--activity">
+        <section class="bento-card" aria-labelledby="recent-scans-heading">
+          <h2 id="recent-scans-heading">Recent scans</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Your five most recent saved URL analyses</caption>
+              <thead><tr><th scope="col">Host</th><th scope="col">Risk</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead>
+              <tbody id="recent-scans"></tbody>
+            </table>
+          </div>
+          <p id="recent-scans-empty" class="status-card" hidden>You have no saved scans yet.</p>
+          <a class="btn btn-secondary" href="scans.html">View scan history</a>
+        </section>
+
+        <section class="bento-card" aria-labelledby="recent-attempts-heading">
+          <h2 id="recent-attempts-heading">Recent quiz attempts</h2>
+          <ul id="recent-attempts" class="dashboard-activity-list"></ul>
+          <p id="recent-attempts-empty" class="status-card" hidden>No submitted quiz attempts yet.</p>
+          <a class="btn btn-secondary" href="quizzes.html">Browse quizzes</a>
+        </section>
+      </div>
+      <p class="dashboard-disclaimer">The Cyber Awareness Score reflects quiz performance and lesson completion. It is not a measure of your security or likelihood of being phished.</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container"><p>CyberShield — your learning and analysis activity.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/dashboard.js" type="module"></script>
+</body>
+</html>
