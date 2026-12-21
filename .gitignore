@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Credentials and certificates
+*.pem
+*.key
+*.pfx
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test and build output
+coverage/
+dist/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

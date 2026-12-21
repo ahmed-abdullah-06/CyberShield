@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a CyberShield account.">
+  <title>Register — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
+          <li><a class="nav-link" href="register.html" aria-current="page">Register</a></li>
+          <li><a class="nav-link" href="login.html">Log in</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <div class="auth-shell">
+      <header class="auth-heading">
+        <p class="eyebrow">Join CyberShield</p>
+        <h1>Create an account</h1>
+      </header>
+      <p class="auth-intro">Your password is hashed on the server. We never display it again.</p>
+
+      <section class="bento-card auth-card" aria-labelledby="register-heading">
+        <h2 id="register-heading">Account details</h2>
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="register-name">Display name</label>
+            <input class="form-control" id="register-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="register-email">Email address</label>
+            <input class="form-control" id="register-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="register-password">Password</label>
+            <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+            <p class="form-help">Use at least 10 characters.</p>
+          </div>
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <p id="auth-message" class="auth-message" aria-live="polite"></p>
+        </form>
+        <p class="auth-alt">Already registered? <a href="login.html">Log in</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — learn to spot online threats.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/auth.js" type="module"></script>
+</body>
+</html>

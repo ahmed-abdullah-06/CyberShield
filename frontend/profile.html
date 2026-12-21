@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View and update your CyberShield profile.">
+  <title>Profile — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
+          <li><a class="nav-link" href="profile.html" aria-current="page">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="profile-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Your account</p>
+        <h1>Profile</h1>
+        <p>Only you can read and update these details.</p>
+      </header>
+
+      <p id="profile-message" class="auth-message" aria-live="polite"></p>
+
+      <div class="profile-grid">
+        <section class="bento-card profile-summary" aria-labelledby="summary-heading">
+          <div class="profile-avatar" aria-hidden="true">CS</div>
+          <h2 id="summary-heading">Account summary</h2>
+          <dl>
+            <dt>Name</dt><dd id="profile-name">Loading…</dd>
+            <dt>Email</dt><dd id="profile-email">Loading…</dd>
+            <dt>Role</dt><dd id="profile-role">Loading…</dd>
+            <dt>Status</dt><dd id="profile-status">Loading…</dd>
+            <dt>User ID</dt><dd id="profile-id">Loading…</dd>
+            <dt>Member since</dt><dd id="profile-joined">Loading…</dd>
+          </dl>
+          <button class="btn btn-secondary" type="button" id="logout-button">Log out</button>
+        </section>
+
+        <section class="bento-card profile-form" aria-labelledby="edit-heading">
+          <h2 id="edit-heading">Edit profile</h2>
+          <form id="profile-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="profile-edit-name">Display name</label>
+              <input class="form-control" id="profile-edit-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="profile-edit-email">Email address</label>
+              <input class="form-control" id="profile-edit-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — profile and account settings.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/profile.js" type="module"></script>
+</body>
+</html>

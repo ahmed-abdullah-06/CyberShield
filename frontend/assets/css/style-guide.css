@@ -1,0 +1,62 @@
+/* Page-specific layout for style-guide.html only.
+   Colour values always come from tokens.css. */
+
+.sg-section {
+  margin-bottom: 2.5rem;
+}
+
+.sg-row {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sg-swatches {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.sg-swatch {
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.sg-swatch__chip {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+}
+
+.sg-swatch__label {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+}
+
+.sg-swatch__value {
+  color: var(--text-secondary);
+  display: block;
+  font-size: 0.75rem;
+}
+
+.sg-form-demo {
+  max-width: 32rem;
+}
+
+.sg-note {
+  border-left: 3px solid var(--risk-med-text);
+  margin-top: 0.75rem;
+}
+
+.sg-focus-demo {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}

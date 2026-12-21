@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View a saved CyberShield local URL analysis and optional threat intelligence report.">
+  <title>Scan report — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/analyzer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="report-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Saved analysis</p>
+        <h1>Scan report</h1>
+        <p>A saved report containing local text-based indicators and any external reputation check.</p>
+      </header>
+
+      <p id="report-message" class="auth-message" aria-live="polite"></p>
+
+      <div class="report-grid" id="report-content" hidden>
+        <section class="bento-card" aria-labelledby="local-heading">
+          <h2 id="local-heading">Local heuristic score</h2>
+
+          <dl class="report-meta">
+            <div><dt>URL (redacted)</dt><dd class="url-display" id="report-url"></dd></div>
+            <div><dt>Host</dt><dd id="report-host"></dd></div>
+            <div><dt>Analyzed</dt><dd id="report-date"></dd></div>
+            <div><dt>URL length</dt><dd id="report-length"></dd></div>
+          </dl>
+
+          <div class="result-head">
+            <div>
+              <span class="badge" id="report-band"></span>
+              <p class="bento-card__body" id="report-summary"></p>
+              <p class="form-help" id="report-notice"></p>
+            </div>
+            <div class="score-gauge">
+              <div>
+                <div class="score-number" id="report-score"></div>
+                <div class="score-caption">/ 100</div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="indicator-list" id="report-indicators" aria-label="Detected indicators"></ul>
+        </section>
+
+        <section class="bento-card external-card" aria-labelledby="external-heading">
+          <h2 id="external-heading">External threat intelligence</h2>
+          <p><strong>Status:</strong> <span class="badge" id="report-external-status"></span></p>
+          <p id="report-external"></p>
+          <p class="form-help" id="report-external-provider"></p>
+          <p class="form-help" id="report-external-attribution" hidden></p>
+          <p class="form-help">A no-match result is not a guarantee of safety; threat data can be incomplete or out of date.</p>
+          <p><a class="nav-link" href="scans.html">Back to scan history</a></p>
+          <p><a class="nav-link" href="analyzer.html">Analyze another URL</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — scan report.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/scan-report.js" type="module"></script>
+</body>
+</html>

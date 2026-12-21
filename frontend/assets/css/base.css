@@ -1,0 +1,147 @@
+/* Shared baseline: reset, typography, layout helpers.
+   Loaded after tokens.css and before components.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--accent-primary);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono);
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+.skip-link {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-sm);
+  left: 1rem;
+  padding: 0.6rem 0.9rem;
+  position: absolute;
+  top: -10rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.container {
+  margin-inline: auto;
+  width: min(1120px, calc(100% - 2rem));
+}
+
+.page-header {
+  padding: 3rem 0 1rem;
+}
+
+.section {
+  padding: 1.5rem 0;
+}
+
+.section-title {
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  margin-top: 0;
+  max-width: 62ch;
+}
+
+.eyebrow {
+  color: var(--accent-hover);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .grid--2,
+  .grid--3,
+  .grid--4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Landing shell: restrained radial navy wash from DESIGN_SYSTEM.md section 4. */
+.hero {
+  background: radial-gradient(circle at 20% 0%, var(--bg-canvas-glow) 0%, var(--bg-canvas) 65%);
+  border-radius: var(--radius-lg);
+  margin-top: 1.5rem;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  max-width: 62ch;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 3rem;
+  padding: 1.5rem 0 2rem;
+}

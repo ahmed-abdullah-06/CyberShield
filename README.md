@@ -2,7 +2,7 @@
 
 Cybersecurity Awareness & URL Threat Analysis Platform — university Web Technology project.
 
-**Current status: Phase 1 only (foundation + shared design system).** Authentication, URL scanning, lessons, quizzes, dashboards, and threat-intelligence integration are **not implemented yet**.
+**Current status: Phase 4 (external threat intelligence).** Foundation, authentication, local URL analysis, and optional Google Safe Browsing checks are implemented. Learning, quizzes, and dashboards remain out of scope for this phase.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ Cybersecurity Awareness & URL Threat Analysis Platform — university Web Techno
 From the repository root:
 
 ```powershell
-# 1. Install the two approved dependencies (express, pg)
+# 1. Install approved dependencies (express, pg, bcrypt, express-session, connect-pg-simple)
 npm install
 
 # 2. Create your local configuration
@@ -34,6 +34,8 @@ npm start
 Then open:
 
 - **App shell:** <http://localhost:5000/>
+- **URL analyzer:** <http://localhost:5000/analyzer.html>
+- **Scan history:** <http://localhost:5000/scans.html>
 - **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
 
@@ -41,33 +43,47 @@ Then open:
 
 | Command | What it does |
 |---|---|
-| `npm install` | Installs `express` and `pg`, creates `package-lock.json`. |
+| `npm install` | Installs approved dependencies and creates `package-lock.json`. |
 | `npm start` | Starts the Express server using `.env` if present. |
 | `npm run dev` | Same, with Node's built-in file watcher. |
 | `npm test` | Runs the built-in `node:test` suite (no test framework installed). |
 | `npm run db:check` | Runs `SELECT 1` against `DATABASE_URL` and exits 0 on success. |
+| `npm run db:migrate` | Applies versioned SQL migrations once each; safe to rerun. |
+| `npm run db:seed` | Ensures roles/categories; demo accounts only with explicit opt-in. |
 
-## Repository structure (Phase 1)
+## Repository structure
 
 ```text
 backend/
   src/
-    config/       env.js, database.js
-    controllers/  health.controller.js
-    routes/       health.routes.js
-    middleware/   error-handler.js, not-found.js
-    utils/        api-response.js, app-error.js
-    app.js        Express app factory (injectable DB check for tests)
-    server.js     Entry point and graceful shutdown
-  scripts/        check-database.js
-  tests/          env.test.js, health.test.js
+    config/        env.js, database.js, session.js, analyzer-rules.js
+    controllers/   health, auth, user, admin, scan
+    routes/        health, auth, user, admin, scan
+    middleware/    authenticate, authorize, csrf, ownership, validate,
+                   error-handler, not-found
+    repositories/  user.repository.js, scan.repository.js,
+                   threat-check.repository.js
+    services/      auth.service.js, url-parser.js, detection-engine.js,
+                   risk-scoring.js, scan-service.js, threat-intel/
+    validators/    auth, user, scan
+    utils/         api-response.js, app-error.js
+    app.js         Express app factory (injectable fakes for tests)
+    server.js      Entry point and graceful shutdown
+  scripts/         check-database.js
+  tests/           env, health, auth, url-parser, detection-engine,
+                   scan.repository, scans, threat-intel, threat-check.repository,
+                   scans-threat-intel
 frontend/
-  index.html           Public shell (glass nav + bento hero)
-  style-guide.html     Component preview
-  assets/css/          tokens.css, components.css, base.css, style-guide.css
-  assets/js/           nav.js
-database/               Reserved for Phase 2 migrations and seeds
-docs/                   Reserved for Phase 8 documentation
+  index.html, login.html, register.html, profile.html,
+  analyzer.html, scans.html, scan-report.html, style-guide.html
+  assets/css/      tokens.css, components.css, base.css, auth.css,
+                   analyzer.css, style-guide.css
+  assets/js/       nav.js, api.js, auth.js, profile.js,
+                   analyzer.js, scans.js, scan-report.js
+database/
+  migrations/      001–007 versioned SQL files
+  migrate.js, seed.js
+docs/               Reserved for Phase 8 documentation
 ```
 
 ## API response convention
@@ -91,14 +107,107 @@ Error:
 - `frontend/assets/css/tokens.css` contains the exact tokens from `DESIGN_SYSTEM.md`, plus a small, clearly marked set of implementation helper tokens for values used in the supplied component recipes.
 - Load order is **tokens → base → components → page-specific CSS**. Page CSS uses `var(--token)` only; no hardcoded hex colors.
 - The shell and style guide use semantic HTML, a skip link, visible `:focus-visible` rings, `aria-expanded` on the mobile nav toggle, keyboard-dismissable modal, and a `prefers-reduced-motion` block.
-- **Contrast has been measured, not assumed.** `--text-muted (#64748b)` on `--bg-surface (#111827)` is 3.73:1 — below 4.5:1, so it must not be used for normal-size body text. The primary button's lighter gradient stop (`--btn-primary-from: #0284c7`) gives 3.91:1 with button text, also below AA for normal text. All other measured text/control pairs pass. WCAG AA is **not** claimed for these two combinations; a design-token decision is needed.
+- **Contrast has been measured, not assumed, then fixed and re-measured.** The two Phase 1 failures were `--text-muted` (3.73:1 → now `#8492a8`, 5.62:1 on surface, 6.16:1 on canvas, 5.05:1 on elevated) and the primary gradient's lighter stop (3.91:1 → now `#0374b0`, 4.86:1 with `#f8fafc` button text). All previously passing pairs are unchanged. These specific combinations now meet the 4.5:1 AA threshold for normal text; the full interface still needs the Phase 8 accessibility pass before any overall AA claim.
 
-## Phase 1 limits
+## Phase 1 — foundation (completed)
 
-- No authentication, protected routes, sessions, or user records.
-- No URL parser, scanner, or scan storage.
-- No learning, quizzes, dashboards, or admin features.
-- No external provider calls — `THREAT_INTEL_*` variables are only validated and reserved.
-- The frontend is served from the same Express origin, so no CORS or CSRF layer is needed yet. Revisit when authentication is introduced in Phase 2.
+- Shared design tokens, base layout, reusable components, and component style guide.
+- Express app factory, health endpoint, same-origin static frontend, and central error responses.
+- Git is initialized at the repository root. `.gitignore` excludes `.env`, all `.env.*` variants except `.env.example`, `node_modules/`, logs, coverage, build output, and key/certificate files. No secrets are stored in the repository.
 
-Run `npm test` and `npm run db:check` and record the actual output before starting Phase 2.
+## Phase 2 — database and authentication (completed)
+
+Run after configuring `.env` with a reachable `DATABASE_URL`:
+
+```powershell
+npm install                 # first time only
+npm run db:migrate          # creates/updates schema; safe to rerun
+npm run db:seed             # roles, categories; demo accounts only when explicitly enabled
+npm test                    # unit/integration tests with in-memory fakes
+npm run db:check            # verifies the configured database connection
+npm start                   # http://localhost:5000
+```
+
+Security notes:
+- Passwords are hashed with bcrypt cost 12; hashes are never returned by an API.
+- Sessions are server-side in PostgreSQL (`sessions` table); the browser receives only an HttpOnly cookie.
+- Cookie is `SameSite=Lax` everywhere, `Secure` in production, and named `__Host-cybershield.sid` in production.
+- Every state-changing `/api` call requires `X-CSRF-Token` read from the readable `XSRF-TOKEN` cookie. Nothing is stored in localStorage.
+- Admin endpoints use backend role checks; ownership is checked server-side from `req.user.id`.
+- Demo accounts require `SEED_DEMO_ACCOUNTS=true` and `DEMO_ACCOUNT_PASSWORD` in `.env`; they are disabled in production.
+
+## Phase 3 — local URL analyzer (completed)
+
+Migration `006_scan_analysis_details.sql` adds nullable report-detail columns to `url_scans` and `scan_indicators`. It is additive, so existing rows remain valid.
+
+```powershell
+npm run db:migrate          # applies migration 006 once
+npm test                    # Runs the full unit/integration suite (61 tests currently).
+npm start                   # http://localhost:5000
+```
+
+Authenticated scan endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/scans` | Analyze one URL string and save the report. |
+| `GET /api/scans?limit=20&offset=0` | List the caller's scans, newest first. Limit is capped at 100. |
+| `GET /api/scans/:scanId` | Open one saved report; returns 404 for another user's scan. |
+
+How local analysis works:
+- The parser accepts only trimmed HTTP/HTTPS strings up to 2048 characters and rejects malformed, unsupported, empty, overlong, and control-character input.
+- Detection rules are deterministic and explainable: IP host, unencrypted HTTP, many subdomains, long URL, unusual percent encoding, suspicious term combinations in path/query names, known shortener, punycode host, and conservative deceptive-hostname structure.
+- Keywords in a hostname are not counted again as path keywords, so one pattern is not double-counted.
+- Points are summed and capped at 100. Bands are `low` (0–29), `medium` (30–59), and `high` (60–100).
+- Every result states that the score is a local heuristic, not a probability or guarantee. HTTPS is not treated as proof of legitimacy.
+- Credentials, query values, and fragments are redacted before storage and display. Full submitted URLs are never written to application logs.
+
+Security notes:
+- The analyzer only parses strings. It never fetches, resolves, redirects, visits, or contacts a submitted URL; no DNS lookups are performed.
+- The frontend renders stored URLs and evidence with `textContent`, never `innerHTML`.
+- External checks were not part of Phase 3 and are implemented below in Phase 4.
+- Scan creation writes the scan and all indicators in one PostgreSQL transaction using parameterized SQL. Every history/report query includes `user_id`.
+
+Manual verification:
+1. Register or log in, then open <http://localhost:5000/analyzer.html>.
+2. Submit `https://example.test/path` and confirm a low score with the heuristic notice.
+3. Submit `http://a.b.c.d.example.test/login?verify=1%2e` and confirm several explained indicators.
+4. Open History, then Open a saved report and verify the redacted URL, band, score, and indicators.
+5. Try a `file://` URL, a malformed string, and a URL over 2048 characters; each should be rejected without a saved scan.
+6. Sign in as a second user and try the first user's report URL; the server should return 404.
+
+## Phase 4 — external threat intelligence (current phase)
+
+Migration `007_threat_check_details.sql` adds the summary, redacted lookup URL, and request duration to `threat_checks`.
+External checks are optional. The local analyzer saves first, then performs a bounded provider check; saved reports read the stored result and never make a second provider request.
+
+To enable Google Safe Browsing, set the following values in the local `.env` file:
+
+```env
+THREAT_INTEL_PROVIDER=google_safe_browsing
+THREAT_INTEL_API_KEY=your-server-side-google-api-key
+THREAT_INTEL_BASE_URL=https://safebrowsing.googleapis.com/v5
+THREAT_INTEL_TIMEOUT_MS=5000
+```
+
+Keep the API key only in `.env` or the deployment secret store; never put it in frontend files or commit it. The base URL is restricted to Google's documented Safe Browsing v5 endpoint. A local base URL override is accepted only in the test environment. Google documents this endpoint and its `urls[]` parameter at <https://developers.google.com/safe-browsing/reference/rest/v5/urls/search>. Safe Browsing API usage is for non-commercial use; review Google's current terms and quotas before deployment.
+
+When enabled, CyberShield sends only the submitted URL's origin and path to Google. Credentials, query parameters, and fragments are removed, but path segments may still contain private data; the analyzer presents this notice before submission. With `THREAT_INTEL_PROVIDER=none` or no API key, no third-party request is made. Provider errors, timeouts, quota responses, and unknown outcomes never become a clean/no-match result and do not discard local analysis.
+
+Google-powered reports display the required attribution, **"Advisory provided by Google"**, and warn that a no-match is not a guarantee of safety. Google's advisory is not exhaustive and can be stale.
+
+Run the Phase 4 migration and tests:
+
+```powershell
+npm run db:migrate
+npm test
+```
+
+Manual verification:
+1. With the default `THREAT_INTEL_PROVIDER=none`, analyze a URL and confirm local analysis works, the external card says not configured, and no third-party lookup occurs.
+2. With a valid server-side Google API key, submit a non-sensitive test URL and verify the external result appears separately from the local score, the report includes Google attribution, and the query string/fragment/credentials are never sent.
+3. Open the saved report and confirm it displays the persisted check without initiating another provider lookup.
+4. Simulate an unavailable provider or timeout and confirm the local report still saves with an explicit external error.
+5. Verify user A cannot access user B's scan or threat-check record.
+
+Phase 4 is complete after these tests and manual checks. Phase 5 has not started.

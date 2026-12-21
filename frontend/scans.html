@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View your saved CyberShield URL analysis history.">
+  <title>Scan history — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/analyzer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="scans.html" aria-current="page">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="history-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Your records</p>
+        <h1>Scan history</h1>
+        <p>Newest analyses first. Scores are local heuristics, not safety guarantees.</p>
+      </header>
+
+      <p id="history-message" class="auth-message" aria-live="polite"></p>
+
+      <section class="bento-card" aria-labelledby="history-heading">
+        <div class="history-toolbar">
+          <h2 id="history-heading">Saved scans</h2>
+          <a class="btn btn-secondary" href="analyzer.html">New analysis</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Only scans owned by your account are shown</caption>
+            <thead>
+              <tr>
+                <th scope="col">URL (redacted)</th>
+                <th scope="col">Host</th>
+                <th scope="col">Score</th>
+                <th scope="col">Band</th>
+                <th scope="col">Date</th>
+                <th scope="col">Report</th>
+              </tr>
+            </thead>
+            <tbody id="scans-body"></tbody>
+          </table>
+        </div>
+
+        <p id="empty-state" class="status-card" hidden>No scans yet. Analyze a URL to see it here.</p>
+
+        <div class="pagination">
+          <button class="btn btn-secondary" type="button" id="prev-page">Previous</button>
+          <span id="page-label" aria-live="polite"></span>
+          <button class="btn btn-secondary" type="button" id="next-page">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — scan history.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/scans.js" type="module"></script>
+</body>
+</html>

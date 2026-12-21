@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CyberShield — cybersecurity awareness and explainable URL threat analysis platform.">
+  <title>CyberShield — Awareness &amp; URL Threat Analysis</title>
+
+  <!-- Shared styles first, then page-specific styles. -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">
+        Menu
+      </button>
+
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
+          <li><a class="nav-link" href="login.html">Log in</a></li>
+          <li><a class="nav-link" href="register.html">Register</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+          <li><a class="nav-link" href="#roadmap">Roadmap</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Phase 1 foundation</p>
+        <h1 id="hero-title">Understand links. Build awareness.</h1>
+        <p>
+          CyberShield is an educational platform for inspecting suspicious URLs and
+          learning how to recognise common online threats. This release establishes the
+          shared design system and a working server foundation; analysis features are
+          added in later phases.
+        </p>
+        <div class="sg-row">
+          <a class="btn btn-primary" href="style-guide.html">View style guide</a>
+          <a class="btn btn-secondary" href="#roadmap">See roadmap</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="features-title">
+        <h2 id="features-title">Platform plan</h2>
+        <p class="section-subtitle">These cards describe planned work, not live statistics.</p>
+
+        <div class="grid grid--3">
+          <article class="bento-card bento-card--interactive">
+            <h3 class="bento-card__title">Local URL analysis</h3>
+            <span class="badge badge--info">Phase 3</span>
+            <p class="bento-card__body">
+              Explainable indicators and a local heuristic score, computed from the URL
+              string only. No submitted site is ever visited by this application.
+            </p>
+          </article>
+
+          <article class="bento-card bento-card--interactive">
+            <h3 class="bento-card__title">Learning centre</h3>
+            <span class="badge badge--info">Phases 5–6</span>
+            <p class="bento-card__body">
+              Short lessons and quizzes with progress tracking, scored and stored on the
+              server so results cannot be forged in the browser.
+            </p>
+          </article>
+
+          <article class="bento-card bento-card--interactive">
+            <h3 class="bento-card__title">Administration</h3>
+            <span class="badge badge--info">Phases 5–7</span>
+            <p class="bento-card__body">
+              Backend-authorised management of users, lessons, quizzes, and aggregate
+              platform analytics — without exposing private URL contents.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Implementation order</h2>
+        <div class="grid grid--2">
+          <article class="bento-card">
+            <h3 class="bento-card__title">Completed now</h3>
+            <p class="bento-card__body">Express server, validated configuration, database health check, shared tokens and components, accessible shell.</p>
+            <span class="badge badge--low">Phase 1 complete</span>
+          </article>
+          <article class="bento-card">
+            <h3 class="bento-card__title">Next</h3>
+            <p class="bento-card__body">PostgreSQL migrations and secure cookie-based authentication, after you approve Phase 2.</p>
+            <span class="badge badge--medium">Awaiting approval</span>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CyberShield — educational URL analysis. Results are estimates, not guarantees of safety.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js" defer></script>
+</body>
+</html>

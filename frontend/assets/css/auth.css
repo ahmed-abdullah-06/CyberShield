@@ -1,0 +1,105 @@
+/* Phase 2 auth/profile pages: layout only. All colours come from tokens/components. */
+
+.auth-main {
+  min-height: calc(100vh - var(--header-height, 4rem) - 5rem);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.auth-shell {
+  width: min(100%, 30rem);
+}
+
+.auth-card {
+  padding: var(--space-6);
+}
+
+.auth-heading {
+  margin-bottom: var(--space-2);
+}
+
+.auth-intro {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-5);
+}
+
+.auth-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auth-actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.auth-alt {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: var(--space-4);
+}
+
+.auth-alt a {
+  color: var(--accent-hover);
+}
+
+.auth-message {
+  margin-top: var(--space-4);
+  white-space: pre-line;
+}
+
+.profile-main {
+  padding: var(--space-6) 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.profile-summary {
+  padding: var(--space-5);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--accent-tint);
+  color: var(--accent-hover);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.profile-summary dt {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-top: var(--space-3);
+}
+
+.profile-summary dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.profile-form {
+  padding: var(--space-5);
+}
+
+.profile-form .form-field {
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 840px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
