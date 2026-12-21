@@ -32,6 +32,7 @@ export function createGoogleSafeBrowsingAdapter({
     async check(lookupUrl) {
       const startedAt = performance.now();
       const endpoint = new URL(`${baseUrl.replace(/\/$/, '')}/urls:search`);
+      endpoint.searchParams.set('alt', 'json');
       endpoint.searchParams.append('urls', lookupUrl);
 
       try {

@@ -85,6 +85,7 @@ test('Google adapter maps empty and non-empty threat lists and keeps the trimmed
   assert.equal(threatMatch.status, 'malicious');
   assert.match(threatMatch.summary, /SOCIAL_ENGINEERING/);
   assert.equal(calls[0].url.pathname, '/v5/urls:search');
+  assert.equal(calls[0].url.searchParams.get('alt'), 'json');
   assert.equal(calls[0].url.searchParams.get('urls'), LOOKUP_URL);
   assert.equal(calls[0].options.method, 'GET');
   assert.equal(calls[0].options.headers['x-goog-api-key'], CONFIG.apiKey);
