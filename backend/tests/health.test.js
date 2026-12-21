@@ -75,11 +75,18 @@ test('the frontend shell is served from the same origin', async (t) => {
   assert.match(html, /CyberShield/);
 });
 
-test('login, register, and profile pages are served', async (t) => {
+test('login, register, profile, and learning pages are served', async (t) => {
   const { base, close } = await listen(createApp({ checkDatabase: async () => true, sessionMiddleware: createTestSession() }));
   t.after(close);
 
-  for (const page of ['login.html', 'register.html', 'profile.html']) {
+  for (const page of [
+    'login.html',
+    'register.html',
+    'profile.html',
+    'learning.html',
+    'lesson.html',
+    'admin/learning.html'
+  ]) {
     const response = await fetch(`${base}/${page}`);
     assert.equal(response.status, 200, page);
     assert.match(response.headers.get('content-type'), /text\/html/, page);

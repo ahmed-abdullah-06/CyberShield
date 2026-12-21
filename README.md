@@ -2,7 +2,7 @@
 
 Cybersecurity Awareness & URL Threat Analysis Platform — university Web Technology project.
 
-**Current status: Phase 4 (external threat intelligence).** Foundation, authentication, local URL analysis, and optional Google Safe Browsing checks are implemented. Learning, quizzes, and dashboards remain out of scope for this phase.
+**Current status: Phase 5 (learning center).** Foundation, authentication, local URL analysis, optional Google Safe Browsing checks, and learning/progress features are implemented. Quizzes and dashboards are not included in this phase.
 
 ## Prerequisites
 
@@ -36,6 +36,7 @@ Then open:
 - **App shell:** <http://localhost:5000/>
 - **URL analyzer:** <http://localhost:5000/analyzer.html>
 - **Scan history:** <http://localhost:5000/scans.html>
+- **Learning center:** <http://localhost:5000/learning.html>
 - **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
 
@@ -49,7 +50,7 @@ Then open:
 | `npm test` | Runs the built-in `node:test` suite (no test framework installed). |
 | `npm run db:check` | Runs `SELECT 1` against `DATABASE_URL` and exits 0 on success. |
 | `npm run db:migrate` | Applies versioned SQL migrations once each; safe to rerun. |
-| `npm run db:seed` | Ensures roles/categories; demo accounts only with explicit opt-in. |
+| `npm run db:seed` | Ensures roles, categories, and starter lessons; demo accounts only with explicit opt-in. |
 
 ## Repository structure
 
@@ -57,29 +58,32 @@ Then open:
 backend/
   src/
     config/        env.js, database.js, session.js, analyzer-rules.js
-    controllers/   health, auth, user, admin, scan
-    routes/        health, auth, user, admin, scan
+    controllers/   health, auth, user, admin, scan, learning
+    routes/        health, auth, user, admin, scan, learning
     middleware/    authenticate, authorize, csrf, ownership, validate,
                    error-handler, not-found
     repositories/  user.repository.js, scan.repository.js,
-                   threat-check.repository.js
+                   threat-check.repository.js, learning.repository.js
     services/      auth.service.js, url-parser.js, detection-engine.js,
-                   risk-scoring.js, scan-service.js, threat-intel/
-    validators/    auth, user, scan
+                   risk-scoring.js, scan-service.js, threat-intel/,
+                   learning.service.js
+    validators/    auth, user, scan, learning
     utils/         api-response.js, app-error.js
     app.js         Express app factory (injectable fakes for tests)
     server.js      Entry point and graceful shutdown
   scripts/         check-database.js
   tests/           env, health, auth, url-parser, detection-engine,
                    scan.repository, scans, threat-intel, threat-check.repository,
-                   scans-threat-intel
+                   scans-threat-intel, learning, learning.repository, learning-admin
 frontend/
   index.html, login.html, register.html, profile.html,
-  analyzer.html, scans.html, scan-report.html, style-guide.html
+  analyzer.html, scans.html, scan-report.html, learning.html,
+  lesson.html, style-guide.html, admin/learning.html
   assets/css/      tokens.css, components.css, base.css, auth.css,
-                   analyzer.css, style-guide.css
+                   analyzer.css, learning.css, style-guide.css
   assets/js/       nav.js, api.js, auth.js, profile.js,
-                   analyzer.js, scans.js, scan-report.js
+                   analyzer.js, scans.js, scan-report.js, learning.js,
+                   lesson.js, admin-learning.js
 database/
   migrations/      001–007 versioned SQL files
   migrate.js, seed.js
@@ -142,7 +146,7 @@ Migration `006_scan_analysis_details.sql` adds nullable report-detail columns to
 
 ```powershell
 npm run db:migrate          # applies migration 006 once
-npm test                    # Runs the full unit/integration suite (61 tests currently).
+npm test                    # Runs the full unit/integration suite.
 npm start                   # http://localhost:5000
 ```
 
@@ -210,4 +214,39 @@ Manual verification:
 4. Simulate an unavailable provider or timeout and confirm the local report still saves with an explicit external error.
 5. Verify user A cannot access user B's scan or threat-check record.
 
-Phase 4 is complete after these tests and manual checks. Phase 5 has not started.
+Phase 4 was completed and verified before Phase 5.
+
+## Phase 5 — learning center
+
+The existing migration `003_learning.sql` already defines categories, published/draft lessons, difficulty, estimated reading time, and the unique `(user_id, lesson_id)` completion constraint. No additional database migration is needed. `npm run db:seed` ensures the six learning categories and inserts an original published starter lesson for each category, without duplicating matching category/title pairs.
+
+Learning endpoints require an authenticated account:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/categories` | Lists categories with published lessons. |
+| `GET /api/lessons?categoryId=&limit=&offset=` | Lists published lessons and the caller's completion state. |
+| `GET /api/lessons/:lessonId` | Returns a published lesson only; drafts return 404. |
+| `POST /api/lessons/:lessonId/complete` | Saves completion once; repeat requests return the existing completion. |
+| `GET /api/learning/progress` | Returns published lesson totals and progress by category. |
+
+Administrator endpoints use the existing authentication and backend `admin` role middleware at `/api/admin/categories` and `/api/admin/lessons`. They support category and lesson list/detail/create/update/delete, lesson detail, and explicit lesson publish/unpublish actions. Category deletion returns a conflict while lessons reference it; deleting a lesson also removes its progress through the existing foreign-key cascade. New lessons start as drafts.
+
+User pages: <http://localhost:5000/learning.html> and <http://localhost:5000/lesson.html?id=...>. Admin content tools: <http://localhost:5000/admin/learning.html>. The interface renders lesson text with `textContent` and uses shared design tokens; admin routes remain protected regardless of the visible static page.
+
+Run the current schema/seed setup and full suite:
+
+```powershell
+npm run db:migrate
+npm run db:seed
+npm test
+```
+
+Manual verification:
+1. Log in as a normal user, open the learning center, and confirm only published lessons appear.
+2. Read a lesson and mark it complete; return to the lesson list and confirm the completion badge and progress totals update.
+3. Submit completion again and confirm it remains a single completion with its original timestamp.
+4. Open `/admin/learning.html` as an administrator. Create a draft lesson, edit it, publish/unpublish it, and delete it. Confirm the draft is hidden from normal users and published content appears.
+5. Try the admin API as a normal user and confirm it returns 403. Try deleting a category that still has lessons and confirm the API explains the conflict.
+
+Phase 5 is complete at the learning-center exit criteria. Phase 6 (quizzes) has not started.

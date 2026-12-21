@@ -2,6 +2,32 @@
 // Vanilla JS only; no framework and no innerHTML.
 
 document.addEventListener('DOMContentLoaded', () => {
+  const navList = document.querySelector('.nav-list');
+  if (navList) {
+    const hasLearningLink = [...navList.querySelectorAll('a')].some((link) => {
+      return new URL(link.href, window.location.href).pathname === '/learning.html';
+    });
+    if (!hasLearningLink) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'nav-link';
+      link.href = '/learning.html';
+      link.textContent = 'Learning';
+      if (['/learning.html', '/lesson.html'].includes(window.location.pathname)) {
+        link.setAttribute('aria-current', 'page');
+      }
+      item.append(link);
+      const analyzerLink = [...navList.querySelectorAll('a')].find((anchor) => {
+        return new URL(anchor.href, window.location.href).pathname === '/analyzer.html';
+      });
+      if (analyzerLink?.parentElement) {
+        analyzerLink.parentElement.after(item);
+      } else {
+        navList.prepend(item);
+      }
+    }
+  }
+
   const toggle = document.querySelector('.nav-toggle');
   const panel = document.getElementById('primary-nav');
 

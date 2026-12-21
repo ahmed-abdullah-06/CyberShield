@@ -10,6 +10,7 @@ import { createAuthRoutes } from './routes/auth.routes.js';
 import { createUserRoutes } from './routes/user.routes.js';
 import { createAdminRoutes } from './routes/admin.routes.js';
 import { createScanRoutes } from './routes/scan.routes.js';
+import { createLearningRoutes } from './routes/learning.routes.js';
 import { createAuthenticate } from './middleware/authenticate.js';
 import { ensureCsrfToken, csrfProtection } from './middleware/csrf.js';
 import { createSessionMiddleware } from './config/session.js';
@@ -17,6 +18,8 @@ import { createAuthService } from './services/auth.service.js';
 import { createScanService } from './services/scan-service.js';
 import { createThreatIntelAdapter } from './services/threat-intel/index.js';
 import { createThreatCheckRepository } from './repositories/threat-check.repository.js';
+import { createLearningRepository } from './repositories/learning.repository.js';
+import { createLearningService } from './services/learning.service.js';
 import * as defaultUserRepository from './repositories/user.repository.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
@@ -31,7 +34,9 @@ export function createApp({
   findUserById = userRepository.findById,
   threatIntelAdapter = createThreatIntelAdapter(),
   threatCheckRepository = createThreatCheckRepository(),
-  scanService = createScanService({ threatIntelAdapter, threatCheckRepository })
+  scanService = createScanService({ threatIntelAdapter, threatCheckRepository }),
+  learningRepository = createLearningRepository(),
+  learningService = createLearningService({ learningRepository })
 } = {}) {
   const app = express();
 
@@ -49,8 +54,9 @@ export function createApp({
   app.use('/api/health', createHealthRoutes(createHealthController({ checkDatabase })));
   app.use('/api/auth', createAuthRoutes({ authService, authenticate }));
   app.use('/api/users', createUserRoutes({ authenticate, userRepository }));
-  app.use('/api/admin', createAdminRoutes({ authenticate, userRepository }));
+  app.use('/api/admin', createAdminRoutes({ authenticate, userRepository, learningService }));
   app.use('/api/scans', createScanRoutes({ authenticate, scanService }));
+  app.use('/api', createLearningRoutes({ authenticate, learningService }));
 
   // Same-origin frontend. Cookies are first-party, so no CORS layer is needed.
   const frontendDir = path.resolve(currentDir, '../../frontend');

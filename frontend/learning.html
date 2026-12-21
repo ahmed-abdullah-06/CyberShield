@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse CyberShield cybersecurity lessons and track learning progress.">
+  <title>Learning center — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/learning.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="learning.html" aria-current="page">Learning</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="learning-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Learning center</p>
+        <h1>Build safer online habits</h1>
+        <p>Browse short, practical lessons. Your completion progress is saved to your account.</p>
+      </header>
+
+      <p id="learning-message" class="auth-message" aria-live="polite"></p>
+
+      <section class="bento-card learning-progress" aria-labelledby="progress-heading">
+        <div class="learning-progress__head">
+          <div>
+            <h2 id="progress-heading">Your progress</h2>
+            <p id="progress-summary">Loading learning progress...</p>
+          </div>
+          <strong id="progress-percentage" class="progress-value">0%</strong>
+        </div>
+        <div id="progress-bar" class="progress-track" role="progressbar" aria-label="Published lessons completed"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+        <ul id="category-progress" class="category-progress" aria-label="Progress by category"></ul>
+      </section>
+
+      <section class="section" aria-labelledby="categories-heading">
+        <h2 id="categories-heading">Categories</h2>
+        <div id="categories-list" class="grid grid--3"></div>
+        <p id="categories-empty" class="status-card" hidden>No published learning categories are available yet.</p>
+      </section>
+
+      <section class="section" aria-labelledby="lessons-heading">
+        <div class="learning-toolbar">
+          <div>
+            <h2 id="lessons-heading">Published lessons</h2>
+            <p id="lesson-count" class="section-subtitle" aria-live="polite"></p>
+          </div>
+          <div class="form-field learning-filter">
+            <label class="form-label" for="category-filter">Filter by category</label>
+            <select class="form-control" id="category-filter">
+              <option value="">All categories</option>
+            </select>
+          </div>
+        </div>
+        <div id="lessons-list" class="grid grid--3"></div>
+        <p id="lessons-empty" class="status-card" hidden>No published lessons match this category.</p>
+        <div class="pagination" aria-label="Lesson pages">
+          <button class="btn btn-secondary" id="lessons-previous" type="button" disabled>Previous</button>
+          <span id="lessons-page" aria-live="polite"></span>
+          <button class="btn btn-secondary" id="lessons-next" type="button" disabled>Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — practical learning, one lesson at a time.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/learning.js" type="module"></script>
+</body>
+</html>

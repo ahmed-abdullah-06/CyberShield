@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read a CyberShield cybersecurity lesson and save its completion.">
+  <title>Lesson — CyberShield</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/learning.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
+          <li><a class="nav-link" href="learning.html" aria-current="page">Learning</a></li>
+          <li><a class="nav-link" href="scans.html">History</a></li>
+          <li><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="lesson-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow" id="lesson-category">Lesson</p>
+        <h1 id="lesson-title">Loading lesson...</h1>
+        <p id="lesson-description"></p>
+      </header>
+
+      <p id="lesson-message" class="auth-message" aria-live="polite"></p>
+
+      <article id="lesson-content-card" class="bento-card lesson-card" hidden>
+        <div class="lesson-meta" aria-label="Lesson details">
+          <span class="badge badge--info" id="lesson-difficulty"></span>
+          <span class="badge badge--info" id="lesson-reading-time"></span>
+        </div>
+        <div id="lesson-content" class="lesson-content"></div>
+        <div class="lesson-actions">
+          <button class="btn btn-primary" id="complete-lesson" type="button">Mark lesson complete</button>
+          <a class="btn btn-secondary" id="back-to-category" href="learning.html">Back to learning center</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — learning progress is saved to your account.</p></div></footer>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/lesson.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administrator tools for CyberShield learning categories and lessons.">
+  <title>Manage learning — CyberShield</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/learning.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="navbar-glass">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="nav-brand" href="../index.html">Cyber<span>Shield</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">Menu</button>
+      <div class="nav-panel" id="primary-nav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../learning.html">Learning</a></li>
+          <li><a class="nav-link" href="learning.html" aria-current="page">Manage learning</a></li>
+          <li><a class="nav-link" href="../profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="learning-main">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Administrator</p>
+        <h1>Manage learning content</h1>
+        <p>Create categories and lessons, then publish content when it is ready for learners.</p>
+      </header>
+
+      <p id="admin-learning-message" class="auth-message" aria-live="polite"></p>
+
+      <section class="admin-learning-grid">
+        <section class="bento-card" aria-labelledby="category-form-heading">
+          <h2 id="category-form-heading">Create or edit category</h2>
+          <form id="category-form" class="learning-form" novalidate>
+            <input id="category-id" type="hidden">
+            <div class="form-field">
+              <label class="form-label" for="category-name">Category name</label>
+              <input class="form-control" id="category-name" name="categoryName" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="category-description">Description</label>
+              <textarea class="form-control" id="category-description" name="description" rows="3" maxlength="1000"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save category</button>
+              <button class="btn btn-secondary" id="reset-category" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bento-card" aria-labelledby="lesson-form-heading">
+          <h2 id="lesson-form-heading">Create or edit lesson</h2>
+          <p class="form-help">New lessons are drafts. Use the publish action in the lesson list when ready.</p>
+          <form id="lesson-form" class="learning-form" novalidate>
+            <input id="lesson-id" type="hidden">
+            <div class="form-field">
+              <label class="form-label" for="lesson-category-select">Category</label>
+              <select class="form-control" id="lesson-category-select" name="categoryId" required></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="admin-lesson-title">Title</label>
+              <input class="form-control" id="admin-lesson-title" name="title" maxlength="200" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="admin-lesson-description">Short description</label>
+              <textarea class="form-control" id="admin-lesson-description" name="description" rows="2" maxlength="2000"></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="admin-lesson-content">Lesson content</label>
+              <textarea class="form-control" id="admin-lesson-content" name="content" rows="8" required></textarea>
+            </div>
+            <div class="learning-form__row">
+              <div class="form-field">
+                <label class="form-label" for="lesson-difficulty-select">Difficulty</label>
+                <select class="form-control" id="lesson-difficulty-select" name="difficulty">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="lesson-reading-minutes">Estimated minutes</label>
+                <input class="form-control" id="lesson-reading-minutes" name="estimatedMinutes" type="number" min="1" max="240" value="5" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save lesson</button>
+              <button class="btn btn-secondary" id="reset-lesson" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section class="section" aria-labelledby="admin-categories-heading">
+        <h2 id="admin-categories-heading">Categories</h2>
+        <div id="admin-categories-list" class="grid grid--3"></div>
+      </section>
+
+      <section class="section" aria-labelledby="admin-lessons-heading">
+        <h2 id="admin-lessons-heading">Lessons</h2>
+        <div id="admin-lessons-list" class="grid grid--2"></div>
+        <p id="admin-lessons-empty" class="status-card" hidden>No lessons have been created.</p>
+        <div class="pagination" aria-label="Admin lesson pages">
+          <button class="btn btn-secondary" id="admin-lessons-previous" type="button" disabled>Previous</button>
+          <span id="admin-lessons-page" aria-live="polite"></span>
+          <button class="btn btn-secondary" id="admin-lessons-next" type="button" disabled>Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>CyberShield — administrator content management.</p></div></footer>
+  <script src="../assets/js/nav.js" defer></script>
+  <script src="../assets/js/admin-learning.js" type="module"></script>
+</body>
+</html>
