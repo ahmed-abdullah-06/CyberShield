@@ -13,6 +13,9 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(52rem 38rem at 12% -8%, var(--ambient-navy), transparent 70%),
+    radial-gradient(44rem 34rem at 92% 6%, var(--ambient-cyan), transparent 72%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -81,7 +84,7 @@ img, svg {
 }
 
 .page-header {
-  padding: 3rem 0 1rem;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 1rem;
 }
 
 .section {
@@ -125,23 +128,20 @@ img, svg {
   .grid--4 { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Landing shell: restrained radial navy wash from DESIGN_SYSTEM.md section 4. */
-.hero {
-  background: radial-gradient(circle at 20% 0%, var(--bg-canvas-glow) 0%, var(--bg-canvas) 65%);
-  border-radius: var(--radius-lg);
-  margin-top: 1.5rem;
-  padding: clamp(2rem, 5vw, 4rem);
-}
-
-.hero p {
-  font-size: 1.05rem;
-  max-width: 62ch;
-}
-
 .site-footer {
   border-top: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.85rem;
   margin-top: 3rem;
   padding: 1.5rem 0 2rem;
+}
+
+main {
+  isolation: isolate;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.25rem, 1120px);
+  }
 }

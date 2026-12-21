@@ -1,84 +1,132 @@
-// Shared progressive enhancement: mobile navigation and the style-guide modal.
-// Vanilla JS only; no framework and no innerHTML.
+import { apiRequest } from './api.js';
+
+function createAnchor(label, href, className = 'nav-link') {
+  const link = document.createElement('a');
+  const target = new URL(href, window.location.origin);
+
+  link.className = className;
+  link.href = href;
+  link.textContent = label;
+  if (!target.hash && target.pathname === window.location.pathname) {
+    link.setAttribute('aria-current', 'page');
+  }
+
+  return link;
+}
+
+function createLink(label, href, className = 'nav-link') {
+  const item = document.createElement('li');
+  item.append(createAnchor(label, href, className));
+  return item;
+}
+
+function createActions(user) {
+  const item = document.createElement('li');
+  item.className = 'nav-actions';
+
+  if (!user) {
+    item.append(
+      createAnchor('Log In', '/login.html', 'btn btn-ghost'),
+      createAnchor('Get Started', '/register.html', 'btn btn-primary')
+    );
+    return item;
+  }
+
+  item.append(createAnchor('Profile', '/profile.html', 'btn btn-ghost'));
+
+  const logout = document.createElement('button');
+  logout.className = 'btn btn-secondary';
+  logout.type = 'button';
+  logout.textContent = 'Log Out';
+
+  const feedback = document.createElement('span');
+  feedback.className = 'nav-feedback';
+  feedback.setAttribute('role', 'status');
+  feedback.setAttribute('aria-live', 'polite');
+
+  logout.addEventListener('click', async () => {
+    logout.disabled = true;
+    logout.textContent = 'Signing out…';
+    feedback.textContent = '';
+
+    try {
+      await apiRequest('/auth/csrf');
+      await apiRequest('/auth/logout', { method: 'POST' });
+      window.location.assign('/');
+    } catch (error) {
+      feedback.textContent = error.message || 'Could not log out. Please try again.';
+      logout.disabled = false;
+      logout.textContent = 'Log Out';
+    }
+  });
+
+  item.append(logout, feedback);
+  return item;
+}
+
+function renderNavigation(navList, user) {
+  const publicLinks = [
+    ['Features', '/#features'],
+    ['How It Works', '/#how-it-works'],
+    ['Security', '/#security']
+  ];
+  const learnerLinks = [
+    ['Dashboard', '/dashboard.html'],
+    ['URL Analyzer', '/analyzer.html'],
+    ['History', '/scans.html'],
+    ['Learning', '/learning.html'],
+    ['Quizzes', '/quizzes.html']
+  ];
+  const links = user
+    ? [...learnerLinks, ...(user.role === 'admin' ? [['Admin', '/admin/dashboard.html']] : [])]
+    : publicLinks;
+
+  navList.replaceChildren();
+  for (const [label, href] of links) {
+    navList.append(createLink(label, href));
+  }
+  navList.append(createActions(user));
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const navList = document.querySelector('.nav-list');
-  if (navList) {
-    const links = [...navList.querySelectorAll('a')];
-    const hasPath = (path) => links.some((link) => new URL(link.href, window.location.href).pathname === path);
-    const addLinkAfter = (path, label, afterPath, activePaths) => {
-      if (hasPath(path)) return;
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.className = 'nav-link';
-      link.href = path;
-      link.textContent = label;
-      if (activePaths.includes(window.location.pathname)) link.setAttribute('aria-current', 'page');
-      item.append(link);
-      const precedingLink = links.find((anchor) => new URL(anchor.href, window.location.href).pathname === afterPath);
-      if (precedingLink?.parentElement) precedingLink.parentElement.after(item);
-      else navList.prepend(item);
-      links.push(link);
-    };
-
-    addLinkAfter('/learning.html', 'Learning', '/analyzer.html', ['/learning.html', '/lesson.html']);
-    addLinkAfter('/quizzes.html', 'Quizzes', '/learning.html', ['/quizzes.html', '/quiz.html']);
-    addLinkAfter('/dashboard.html', 'Dashboard', '/quizzes.html', ['/dashboard.html']);
-    if (window.location.pathname.startsWith('/admin/')) {
-      addLinkAfter('/admin/dashboard.html', 'Admin dashboard', '/admin/learning.html', ['/admin/dashboard.html']);
-    }
-  }
-
   const toggle = document.querySelector('.nav-toggle');
   const panel = document.getElementById('primary-nav');
+  if (!navList) return;
 
-  if (toggle && panel) {
-    const setExpanded = (expanded) => {
-      toggle.setAttribute('aria-expanded', String(expanded));
-      panel.classList.toggle('nav-panel--open', expanded);
-    };
+  renderNavigation(navList, null);
 
-    toggle.addEventListener('click', () => {
-      setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
-    });
+  const setExpanded = (expanded) => {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    panel.classList.toggle('nav-panel--open', expanded);
+  };
 
-    panel.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        setExpanded(false);
+  toggle?.addEventListener('click', () => {
+    setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  panel?.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setExpanded(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+
+  apiRequest('/auth/me')
+    .then(({ user }) => {
+      if (!user || typeof user.role !== 'string') {
+        throw new Error('The current-user response was incomplete.');
+      }
+      renderNavigation(navList, user);
+    })
+    .catch((error) => {
+      if (error.status !== 401) {
+        console.warn('Could not verify the current user for navigation.', error);
       }
     });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setExpanded(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  const dialog = document.getElementById('demo-dialog');
-  if (dialog && typeof dialog.showModal === 'function') {
-    let opener = null;
-
-    document.querySelectorAll('[data-modal-open]').forEach((button) => {
-      button.addEventListener('click', () => {
-        opener = button;
-        dialog.showModal();
-      });
-    });
-
-    dialog.querySelectorAll('[data-modal-close]').forEach((button) => {
-      button.addEventListener('click', () => dialog.close());
-    });
-
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-      }
-    });
-
-    dialog.addEventListener('close', () => {
-      if (opener) opener.focus();
-    });
-  }
 });

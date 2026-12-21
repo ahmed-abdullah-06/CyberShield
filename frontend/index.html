@@ -3,35 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CyberShield — cybersecurity awareness and explainable URL threat analysis platform.">
-  <title>CyberShield — Awareness &amp; URL Threat Analysis</title>
-
-  <!-- Shared styles first, then page-specific styles. -->
+  <meta name="description" content="Inspect suspicious links before you click. CyberShield explains URL signals and helps you build safer online habits.">
+  <title>CyberShield — Inspect links with confidence</title>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="navbar-glass">
     <nav class="nav-container" aria-label="Primary navigation">
-      <a class="nav-brand" href="index.html">Cyber<span>Shield</span></a>
-
+      <a class="nav-brand" href="/">Cyber<span>Shield</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle primary navigation">
         Menu
       </button>
-
       <div class="nav-panel" id="primary-nav">
         <ul class="nav-list">
-          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="nav-link" href="analyzer.html">Analyzer</a></li>
-          <li><a class="nav-link" href="scans.html">History</a></li>
-          <li><a class="nav-link" href="style-guide.html">Style guide</a></li>
-          <li><a class="nav-link" href="login.html">Log in</a></li>
-          <li><a class="nav-link" href="register.html">Register</a></li>
-          <li><a class="nav-link" href="profile.html">Profile</a></li>
-          <li><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li><a class="nav-link" href="/#features">Features</a></li>
+          <li><a class="nav-link" href="/#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="/#security">Security</a></li>
+          <li class="nav-actions">
+            <a class="btn btn-ghost" href="/login.html">Log In</a>
+            <a class="btn btn-primary" href="/register.html">Get Started</a>
+          </li>
         </ul>
       </div>
     </nav>
@@ -39,81 +35,143 @@
 
   <main id="main-content">
     <div class="container">
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Cybersecurity awareness</p>
-        <h1 id="hero-title">Understand links. Build awareness.</h1>
-        <p>
-          CyberShield is an educational platform for inspecting suspicious URLs and
-          learning how to recognise common online threats. Local analysis inspects URL
-          text without visiting the destination, while short lessons help build safer
-          online habits.
-        </p>
-        <div class="sg-row">
-          <a class="btn btn-primary" href="style-guide.html">View style guide</a>
-          <a class="btn btn-secondary" href="#roadmap">See roadmap</a>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="home-hero__copy">
+          <p class="badge badge--info">EXPLAINABLE URL THREAT ANALYSIS</p>
+          <h1 id="hero-title">Inspect suspicious links before you click.</h1>
+          <p class="home-hero__summary">
+            Understand what a URL reveals through local, string-only analysis, optional
+            threat-intelligence advisories, and practical security lessons and quizzes.
+          </p>
+          <div class="home-hero__actions">
+            <a class="btn btn-primary" href="/register.html">Get Started Free</a>
+            <a class="btn btn-secondary" href="/login.html">Sign In</a>
+          </div>
+          <p class="home-hero__note">No submitted destination is visited by the local analyzer.</p>
         </div>
+
+        <article class="bento-card home-preview" aria-labelledby="preview-title">
+          <div class="home-preview__heading">
+            <div>
+              <p class="eyebrow">Illustrative preview</p>
+              <h2 id="preview-title">URL inspection</h2>
+            </div>
+            <span class="badge badge--medium">Sample only</span>
+          </div>
+          <div class="home-preview__url">
+            <span class="home-preview__label">Redacted URL</span>
+            <code>http://203.0.113.42/account/verify/[redacted]</code>
+          </div>
+          <div class="home-preview__score">
+            <div class="home-preview__score-head">
+              <span class="home-preview__label">Local heuristic score</span>
+              <strong>68 <span>/ 100</span></strong>
+            </div>
+            <div class="home-preview__meter" role="progressbar" aria-label="Illustrative local heuristic score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+              <span></span>
+            </div>
+            <span class="badge badge--high">Elevated signals</span>
+          </div>
+          <ul class="home-preview__indicators" aria-label="Example indicators">
+            <li><span class="badge badge--high">High</span><span>Unencrypted HTTP</span></li>
+            <li><span class="badge badge--high">High</span><span>IP address used as host</span></li>
+            <li><span class="badge badge--medium">Medium</span><span>Sensitive action term in path</span></li>
+          </ul>
+          <p class="home-preview__disclaimer">Illustration only; not a live check or a safety verdict.</p>
+        </article>
       </section>
 
-      <section class="section" aria-labelledby="features-title">
-        <h2 id="features-title">Explore CyberShield</h2>
-        <p class="section-subtitle">Use the current learning and URL analysis features.</p>
-
+      <section class="home-section" id="features" aria-labelledby="features-title">
+        <header class="home-section__heading">
+          <p class="eyebrow">One workspace, practical protection</p>
+          <h2 id="features-title">Clarity for links. Practice for people.</h2>
+        </header>
         <div class="grid grid--3">
-          <article class="bento-card bento-card--interactive">
-            <h3 class="bento-card__title">Local URL analysis</h3>
-            <span class="badge badge--info">Phase 3</span>
-            <p class="bento-card__body">
-              Explainable indicators and a local heuristic score, computed from the URL
-              string only. No submitted site is ever visited by this application.
-            </p>
+          <article class="bento-card home-feature">
+            <span class="home-feature__index" aria-hidden="true">01</span>
+            <h3 class="bento-card__title">Explainable URL Analyzer</h3>
+            <p class="bento-card__body">Inspects URL structure locally without ever visiting risky destinations. See the indicators and why they matter.</p>
+            <a class="home-feature__link" href="/analyzer.html">Explore the analyzer <span aria-hidden="true">&gt;</span></a>
           </article>
-
-          <article class="bento-card bento-card--interactive">
-            <h3 class="bento-card__title"><a href="learning.html">Learning center</a></h3>
-            <span class="badge badge--info">Phase 5</span>
-            <p class="bento-card__body">
-              Read published cybersecurity lessons and track completion progress saved
-              securely to your account.
-            </p>
-            <a class="btn btn-secondary" href="learning.html">Browse lessons</a>
+          <article class="bento-card home-feature">
+            <span class="home-feature__index" aria-hidden="true">02</span>
+            <h3 class="bento-card__title">Threat Intelligence Checks</h3>
+            <p class="bento-card__body">When configured, cross-checks a privacy-reduced URL with an external reputation advisory. Results stay separate from the local score.</p>
+            <a class="home-feature__link" href="#security">How sharing works <span aria-hidden="true">&gt;</span></a>
           </article>
-
-          <article class="bento-card bento-card--interactive">
-            <h3 class="bento-card__title">Administration</h3>
-            <span class="badge badge--info">Phase 7</span>
-            <p class="bento-card__body">
-              Backend-authorised management of users, lessons, quizzes, and aggregate
-              platform analytics — without exposing private URL contents.
-            </p>
-            <a class="btn btn-secondary" href="admin/dashboard.html">View admin dashboard</a>
+          <article class="bento-card home-feature">
+            <span class="home-feature__index" aria-hidden="true">03</span>
+            <h3 class="bento-card__title">Interactive Learning &amp; Quizzes</h3>
+            <p class="bento-card__body">Build real phishing and web-security habits, complete lessons, and track your Cyber Awareness Score.</p>
+            <a class="home-feature__link" href="/learning.html">Build your awareness <span aria-hidden="true">&gt;</span></a>
           </article>
         </div>
       </section>
 
-      <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-        <h2 id="roadmap-title">Project progress</h2>
-        <div class="grid grid--2">
-          <article class="bento-card">
-            <h3 class="bento-card__title">Implemented</h3>
-            <p class="bento-card__body">Authentication, URL analysis, optional threat intelligence, learning, server-scored quizzes, dashboards, and backend-awarded achievements.</p>
-            <span class="badge badge--low">Phases 1–7</span>
-          </article>
-          <article class="bento-card">
-            <h3 class="bento-card__title">Next: integration and QA</h3>
-            <p class="bento-card__body">Responsive polish, end-to-end checks, and final documentation remain for Phase 8.</p>
-            <span class="badge badge--medium">Phase 8 not started</span>
-          </article>
+      <section class="home-section" id="how-it-works" aria-labelledby="steps-title">
+        <header class="home-section__heading">
+          <p class="eyebrow">Simple by design</p>
+          <h2 id="steps-title">How it works</h2>
+        </header>
+        <ol class="home-steps">
+          <li class="bento-card home-step">
+            <span class="home-step__number">1</span>
+            <div>
+              <h3>Paste a Suspicious URL</h3>
+              <p>Submit the link as text. The local analyzer does not open or resolve it.</p>
+            </div>
+          </li>
+          <li class="bento-card home-step">
+            <span class="home-step__number">2</span>
+            <div>
+              <h3>Review Heuristic &amp; Reputation Signals</h3>
+              <p>Read the local indicators and, if enabled, a separate external advisory.</p>
+            </div>
+          </li>
+          <li class="bento-card home-step">
+            <span class="home-step__number">3</span>
+            <div>
+              <h3>Level Up Your Security Awareness</h3>
+              <p>Practice with short lessons and quizzes, then follow progress in your dashboard.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="home-security bento-card" id="security" aria-labelledby="security-title">
+        <div>
+          <p class="eyebrow">Privacy and limitations</p>
+          <h2 id="security-title">Helpful signals, handled carefully.</h2>
         </div>
+        <div class="home-security__copy">
+          <p>Local analysis parses the submitted URL string only. It never visits the destination, resolves its host, or follows redirects.</p>
+          <p>If an external reputation provider is configured, CyberShield shares only the URL origin and path; credentials, query parameters, and fragments are stripped. A path may still contain private information, so do not submit confidential links.</p>
+          <p>Heuristic scores and provider advisories can be incomplete or out of date. Neither is a guarantee that a URL is safe.</p>
+        </div>
+      </section>
+
+      <section class="home-final-cta bento-card" aria-label="Get started with CyberShield">
+        <div>
+          <p class="eyebrow">Start building safer habits</p>
+          <h2>Make the next click a more informed one.</h2>
+        </div>
+        <a class="btn btn-primary" href="/register.html">Create your free account</a>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>CyberShield — educational URL analysis. Results are estimates, not guarantees of safety.</p>
+    <div class="container home-footer">
+      <a class="nav-brand" href="/">Cyber<span>Shield</span></a>
+      <nav aria-label="Footer navigation">
+        <a href="/login.html">Log In</a>
+        <a href="/register.html">Create Account</a>
+        <a href="/#features">Features</a>
+      </nav>
+      <p>Educational URL analysis and awareness training. Results are estimates, not guarantees of safety.</p>
     </div>
   </footer>
 
-  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/nav.js" type="module"></script>
 </body>
 </html>

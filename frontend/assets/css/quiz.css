@@ -22,10 +22,12 @@
 }
 
 .quiz-question {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--tactile-highlight), var(--shadow-card);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
   padding: var(--space-5);
 }
 

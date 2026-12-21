@@ -12,6 +12,11 @@
 }
 
 .auth-card {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
   padding: var(--space-6);
 }
 

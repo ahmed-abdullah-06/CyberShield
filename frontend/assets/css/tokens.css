@@ -1,19 +1,26 @@
-/* CyberShield design tokens.
-   Block 1 is copied exactly from DESIGN_SYSTEM.md section 2.
-   Block 2 contains implementation-only helper tokens for values used by the
-   supplied component recipes, so components.css can stay token-only. */
+/* Shared color, surface, and spacing tokens.
+   Implementation helpers keep page-level styles token-based. */
 
 :root {
   /* === 1. Stepped Dark Bento Surfaces === */
-  --bg-canvas: #090d16;          /* Page background */
+  --bg-canvas: #060913;          /* Deep midnight canvas */
   --bg-surface: #111827;         /* Primary Bento card surface */
   --bg-elevated: #182234;        /* Hover state / nested card / table header */
   --bg-input: #0d1320;           /* Recessed input & URL bar background */
 
-  /* === 2. Selective Glassmorphism (Navbar & Modals Only) === */
-  --glass-bg: rgba(9, 13, 22, 0.82);
+  /* === 2. Glass surfaces and ambient lighting === */
+  --glass-bg: rgba(6, 9, 19, 0.72);
+  --glass-nav-border: rgba(255, 255, 255, 0.09);
+  --glass-surface: rgba(17, 24, 39, 0.62);
+  --glass-surface-hover: rgba(24, 34, 52, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --ambient-navy: #0b162c;
+  --ambient-cyan: #0c2742;
   --glass-modal: rgba(17, 24, 39, 0.88);
-  --glass-blur: blur(12px);
+  --glass-blur: blur(18px);
+  --glass-card-blur: blur(16px);
 
   /* === 3. Hairline Borders & Tactile Highlights === */
   --border-subtle: rgba(148, 163, 184, 0.14);
@@ -57,7 +64,6 @@
   --radius-pill: 9999px;
 
   /* === Implementation-only helpers (Phase 1 addition) === */
-  --bg-canvas-glow: #0f172a;
   --btn-primary-from: #0374b0;  /* AA-verified: 4.86:1 with #f8fafc button text.
                                    Original #0284c7 was 3.91:1. */
   --btn-primary-to: #0369a1;

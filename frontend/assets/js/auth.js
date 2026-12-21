@@ -33,9 +33,9 @@ function wireForm(form, endpoint, onSuccess) {
 }
 
 wireForm(document.getElementById('login-form'), '/auth/login', () => {
-  window.location.assign('/profile.html');
+  window.location.assign('/dashboard.html');
 });
 
 wireForm(document.getElementById('register-form'), '/auth/register', () => {
-  window.location.assign('/profile.html');
+  window.location.assign('/dashboard.html');
 });

@@ -45,7 +45,6 @@ Then open:
 - **User dashboard:** <http://localhost:5000/dashboard.html>
 - **Admin dashboard:** <http://localhost:5000/admin/dashboard.html> (administrator role required)
 - **Admin quiz manager:** <http://localhost:5000/admin/quizzes.html>
-- **Style guide / component preview:** <http://localhost:5000/style-guide.html>
 - **Health endpoint:** <http://localhost:5000/api/health>
 
 Project documentation:
@@ -101,10 +100,10 @@ backend/
 frontend/
   index.html, login.html, register.html, profile.html, dashboard.html,
   analyzer.html, scans.html, scan-report.html, learning.html, lesson.html,
-  quizzes.html, quiz.html, style-guide.html,
+  quizzes.html, quiz.html,
   admin/learning.html, admin/quizzes.html, admin/dashboard.html
   assets/css/      tokens.css, components.css, base.css, auth.css,
-                   analyzer.css, learning.css, quiz.css, dashboard.css, style-guide.css
+                   analyzer.css, learning.css, quiz.css, dashboard.css, home.css
   assets/js/       nav.js, api.js, auth.js, profile.js,
                    analyzer.js, scans.js, scan-report.js, learning.js,
                    lesson.js, admin-learning.js, quizzes.js, quiz.js,
@@ -133,14 +132,14 @@ Error:
 
 ## Design system and accessibility
 
-- `frontend/assets/css/tokens.css` contains the exact tokens from `DESIGN_SYSTEM.md`, plus a small, clearly marked set of implementation helper tokens for values used in the supplied component recipes.
-- Load order is **tokens → base → components → page-specific CSS**. Hex color values are defined only in `tokens.css`; the style guide references token names.
-- The shell and style guide use semantic HTML, a skip link, visible `:focus-visible` rings, `aria-expanded` on the mobile nav toggle, keyboard-dismissable modal, and a `prefers-reduced-motion` block.
+- `frontend/assets/css/tokens.css` contains the shared dark palette, ambient lighting, glass-surface tokens, and implementation helpers.
+- Load order is **tokens → base → components → page-specific CSS**. Color values are defined in `tokens.css`; page-specific styles use tokens.
+- The landing and application pages use semantic HTML, a skip link, visible `:focus-visible` rings, role-aware responsive navigation, and reduced-motion support. The glass palette changed in this UI overhaul, so earlier contrast measurements do not certify its layered surfaces; re-check rendered combinations before making an overall WCAG claim.
 - **Contrast has been measured, not assumed, then fixed and re-measured.** The two Phase 1 failures were `--text-muted` (3.73:1 → now `#8492a8`, 5.62:1 on surface, 6.16:1 on canvas, 5.05:1 on elevated) and the primary gradient's lighter stop (3.91:1 → now `#0374b0`, 4.86:1 with `#f8fafc` button text). All previously passing pairs are unchanged. These specific combinations now meet the 4.5:1 AA threshold for normal text; the full interface still needs the Phase 8 accessibility pass before any overall AA claim.
 
 ## Phase 1 — foundation (completed)
 
-- Shared design tokens, base layout, reusable components, and component style guide.
+- Shared design tokens, base layout, reusable components, and responsive navigation.
 - Express app factory, health endpoint, same-origin static frontend, and central error responses.
 - Git is initialized at the repository root. `.gitignore` excludes `.env`, all `.env.*` variants except `.env.example`, `node_modules/`, logs, coverage, build output, and key/certificate files. No secrets are stored in the repository.
 

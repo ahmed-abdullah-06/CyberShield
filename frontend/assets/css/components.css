@@ -16,18 +16,24 @@
 /* ---------- Bento cards ---------- */
 
 .bento-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--tactile-highlight), var(--shadow-card);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
   padding: 1.5rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .bento-card--interactive:hover,
 .bento-card--interactive:focus-within {
-  background-color: var(--bg-elevated);
+  background: var(--glass-surface-hover);
   border-color: var(--border-accent);
+}
+
+.bento-card--interactive:hover {
+  transform: translateY(-2px);
 }
 
 .bento-card__title {
@@ -59,6 +65,7 @@
   font-weight: 600;
   padding: 0.75rem 1.2rem;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 0.12s ease, filter 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -221,7 +228,7 @@
   background-color: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--glass-nav-border);
 }
 
 .nav-container {
@@ -232,6 +239,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.nav-panel {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
 }
 
 .nav-brand {
@@ -249,10 +263,32 @@
 .nav-list {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   list-style: none;
   margin: 0;
   padding: 0;
+  position: relative;
+  width: 100%;
+}
+
+.nav-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
+}
+
+.nav-feedback {
+  color: var(--risk-high-text);
+  font-size: 0.8rem;
 }
 
 .nav-link {
@@ -284,7 +320,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1024px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -306,6 +342,20 @@
   .nav-list {
     flex-direction: column;
     align-items: stretch;
+    gap: var(--space-1);
+    position: static;
+  }
+
+  .nav-actions {
+    align-items: stretch;
+    flex-direction: column;
+    margin: var(--space-2) 0 0;
+    position: static;
+    transform: none;
+  }
+
+  .nav-actions .btn {
+    width: 100%;
   }
 }
 
