@@ -12,14 +12,55 @@ export function readCookie(name) {
   return '';
 }
 
+const STATE_CHANGING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
+async function readPayload(response) {
+  try {
+    return await response.json();
+  } catch {
+    return { success: false, message: 'The server returned an invalid response' };
+  }
+}
+
+function throwIfFailed(response, payload) {
+  if (!response.ok || payload.success === false) {
+    const error = new Error(payload.message || `Request failed (${response.status})`);
+    error.status = response.status;
+    error.code = payload.code;
+    throw error;
+  }
+}
+
+async function getCsrfToken() {
+  const response = await fetch('/api/auth/csrf', {
+    method: 'GET',
+    credentials: 'same-origin'
+  });
+  const payload = await readPayload(response);
+  throwIfFailed(response, payload);
+
+  const token = payload.data?.csrfToken || readCookie('XSRF-TOKEN');
+  if (!token) {
+    const error = new Error('The server did not provide a CSRF token');
+    error.status = response.status;
+    error.code = 'CSRF_TOKEN_MISSING';
+    throw error;
+  }
+  return token;
+}
+
 export async function apiRequest(path, { method = 'GET', body } = {}) {
   const headers = {};
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const csrfToken = readCookie('XSRF-TOKEN');
-  if (csrfToken && !['GET', 'HEAD'].includes(method.toUpperCase())) {
+  const methodUpper = method.toUpperCase();
+  let csrfToken = readCookie('XSRF-TOKEN');
+  if (STATE_CHANGING_METHODS.has(methodUpper) && !csrfToken) {
+    csrfToken = await getCsrfToken();
+  }
+  if (csrfToken && STATE_CHANGING_METHODS.has(methodUpper)) {
     headers['X-CSRF-Token'] = csrfToken;
   }
 
@@ -30,19 +71,8 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
     credentials: 'same-origin'
   });
 
-  let payload;
-  try {
-    payload = await response.json();
-  } catch {
-    payload = { success: false, message: 'The server returned an invalid response' };
-  }
-
-  if (!response.ok || payload.success === false) {
-    const error = new Error(payload.message || `Request failed (${response.status})`);
-    error.status = response.status;
-    error.code = payload.code;
-    throw error;
-  }
+  const payload = await readPayload(response);
+  throwIfFailed(response, payload);
 
   return payload.data;
 }

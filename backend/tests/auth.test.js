@@ -161,6 +161,41 @@ test('protected endpoints reject unauthenticated users', async (t) => {
   assert.equal((await me.json()).code, 'UNAUTHENTICATED');
 });
 
+test('CSRF endpoint returns a token in JSON and the readable cookie', async (t) => {
+  const ctx = await setup();
+  t.after(ctx.close);
+  const client = cookieJar();
+
+  const response = await client.request(ctx.base, '/api/auth/csrf');
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.match(body.data.csrfToken, /^[a-f0-9]{64}$/);
+  assert.equal(client.get('XSRF-TOKEN'), body.data.csrfToken);
+});
+
+test('trusts the single HTTPS proxy before running session middleware', async (t) => {
+  let secureAtSessionMiddleware = false;
+  const app = createApp({
+    checkDatabase: async () => true,
+    sessionMiddleware(req, res, next) {
+      secureAtSessionMiddleware = req.secure;
+      req.session = {};
+      next();
+    }
+  });
+  const server = app.listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/auth/csrf`, {
+    headers: { 'x-forwarded-proto': 'https' }
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(secureAtSessionMiddleware, true);
+});
+
 test('normal user cannot access admin routes', async (t) => {
   const ctx = await setup({ users: [makeUser()] });
   t.after(ctx.close);
